@@ -1,0 +1,5 @@
+# REV-01B/C/D candidate runtime
+
+Common package: original general inspectors migrated without product dependencies; legacy copies remain frozen reference, not a second active source. The common gate evaluation retains evidence/hash validation and no self-approval; the old bundle CLI and Trends-specific controller remain historical. The new generic controller runs only explicitly trusted declared commands and does not infer criterion PASS from successful process exit. The Trends adapter resolves the policy, prepares conservative plans, verifies frozen fixture identity and exposes product-specific static checks. It does not claim a full live Trends controller or adopt the new policy in Trends.
+
+Run: `python -B -m unittest discover -s tests_devpolicy -v`; `python -B -m devpolicy --profile trends --revision R1 --scope candidate`. No dependencies beyond Python 3.12 standard library. Current policy is a candidate; independent review, production execution, and integration require distinct evidence. The original 357-test controller count and historical audit count are not assumed current; new approved test identities must come from the target repository.

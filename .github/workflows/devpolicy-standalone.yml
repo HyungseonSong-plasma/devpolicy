@@ -1,0 +1,18 @@
+name: DevPolicy standalone candidate verification
+on:
+  pull_request:
+  push:
+    branches: [main, devpolicy-rev01-policy-separation]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s tests_devpolicy -v
+      - run: python -B -m devpolicy --profile trends --revision CI --scope candidate-plan > "${RUNNER_TEMP}/plan.json"
+      - run: git diff --exit-code

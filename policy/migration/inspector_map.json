@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "status": "CANDIDATE",
+  "source_inventory": "knowledgeGraph/quality/cq_rev05d/inspector_inventory.json",
+  "source_commit": "b216fd4229ba69d0e3f3b6dd85bce5d4416fe396",
+  "entries": [
+    {
+      "path": "code_quality/adequacy.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Explicit mutants only; trusted fixtures; no sufficiency guarantee"
+    },
+    {
+      "path": "code_quality/architecture.py",
+      "source_applicability": "HISTORICAL",
+      "target": "historical_reference",
+      "note": "Legacy research_app layout; not current acceptance"
+    },
+    {
+      "path": "code_quality/architecture_current.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Static only; no dynamic independence or scientific correctness"
+    },
+    {
+      "path": "code_quality/conformance.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Requires current specs; registered evidence is not validated"
+    },
+    {
+      "path": "code_quality/execution.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Requires trusted target, matching current cases and fixture pins"
+    },
+    {
+      "path": "code_quality/improvements.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Does not discover missing requirements or authenticate evidence"
+    },
+    {
+      "path": "code_quality/independence.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Dynamic imports and shared derivation not proven independent"
+    },
+    {
+      "path": "code_quality/inspector_audit.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "No gate or full runtime adequacy"
+    },
+    {
+      "path": "code_quality/lifecycle.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Current applicable inputs needed; no mandatory orchestration"
+    },
+    {
+      "path": "code_quality/profiles/layout_probe.py",
+      "source_applicability": "HISTORICAL",
+      "target": "historical_reference",
+      "note": "Old imports and historical fixtures"
+    },
+    {
+      "path": "code_quality/review.py",
+      "source_applicability": "HISTORICAL",
+      "target": "historical_reference",
+      "note": "Old root, protected source hashes and old profile; not current acceptance"
+    },
+    {
+      "path": "code_quality/versioning.py",
+      "source_applicability": "GENERIC",
+      "target": "common_candidate",
+      "note": "Hashes detect change, not authenticity or adequacy"
+    },
+    {
+      "path": "code_quality/quality_specification.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Structural admissibility only; no gate decision or evidence authenticity"
+    },
+    {
+      "path": "code_quality/meta_verification.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Known defects only; expected observations not independently authored externally"
+    },
+    {
+      "path": "code_quality/inspector_mutation.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Preselected cases, not comprehensive or externally independent"
+    },
+    {
+      "path": "code_quality/quality_gate.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Conditional on externally established review trust; no authentication"
+    },
+    {
+      "path": "code_quality/quality_controller.py",
+      "source_applicability": "CURRENT_STATIC",
+      "target": "mixed_or_trends_adapter",
+      "note": "Scoped checks not full criterion verification"
+    }
+  ],
+  "known_mixed": {
+    "architecture.py": "Shared AST import parser; legacy architecture rules remain historical.",
+    "architecture_current.py": "Trends package/import rules; extract only reusable graph/static analysis.",
+    "quality_controller.py": "Trends fixture, Reader modules, test counts and registry paths; extract generic orchestration.",
+    "quality_gate.py": "Reusable fail-closed assessment; checkout policy, registry and inspector prefixes require profile injection.",
+    "quality_specification.py": "Reusable validation; hardcoded domains, policy path and inventory path require generalization.",
+    "inspector_audit.py": "Reusable inventory concepts; current architecture and checkout paths need profile binding."
+  },
+  "migration": "Classification only; no code moved or executed. Check transitive imports and fixtures before declaring generic independence."
+}
