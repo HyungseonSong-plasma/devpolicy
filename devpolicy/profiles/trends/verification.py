@@ -24,11 +24,10 @@ def verify(target, output, product_python, revision, *, trusted=False):
     py=sys.executable
     env_record=environment()
     env=dict(env_record['env'])
-    env['PYTHONPATH']=str(Path(__file__).resolve().parents[3])
     env_record['actual_child_env']=env
     env_record['product_python']={'path':str(product_python),'version':subprocess.run([str(product_python),'--version'],check=True,capture_output=True,text=True).stdout.strip(),'sha256':digest(product_python.resolve().read_bytes())}
     specs=[
-        ('architecture',[py,'-B','-c','import json; from devpolicy.profiles.trends.adapter import check_architecture; r=check_architecture("."); print(json.dumps(r)); raise SystemExit(r["status"]!="PASS")'],None,None),
+        ('architecture',[py,'-B','-c','import json, sys; sys.path.insert(0,'+repr(str(PACKAGE.parent))+'); from devpolicy.profiles.trends.adapter import check_architecture; r=check_architecture("."); print(json.dumps(r)); raise SystemExit(r["status"]!="PASS")'],None,None),
         ('product_tests',[str(product_python),'-B','-c',_CHILD,json.dumps(['discover',['tests']]),str(out/'product_tests.json')],'product_tests.json',lock['product_tests'])
     ]
     result=run_checks(ROOT,out,specs,env,INSPECTOR_PREFIXES+('devpolicy.lock.json',),trusted=True)
