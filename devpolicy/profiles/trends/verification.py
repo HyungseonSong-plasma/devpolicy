@@ -55,7 +55,7 @@ def verify(target, output, product_python, revision, *, trusted=False):
         'policy_sha256':context['policy_sha256'],'profile':lock['profile'],'checks':[
             {'id':r['id'],'status':r['status'],'counts':r.get('counts')} for r in result['checks']],
         'gate_status':gate['status'],'independent_review':'NOT_EVALUATED',
-        'adoption':'NOT_EVALUATED','excluded':['Reader regression','corpus regression','legacy meta-verification','independent review','scientific acceptance']}
+        'adoption':'NOT_EVALUATED','excluded':['Reader and corpus results reported separately','legacy meta-verification','independent review','scientific acceptance']}
     summary['artifacts']=[artifact(out,x.relative_to(out).as_posix()) for x in sorted(out.rglob('*')) if x.is_file()]
     write(out,'summary.json',summary)
     print(json.dumps(summary,sort_keys=True))

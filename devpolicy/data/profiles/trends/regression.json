@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+  "reader": {
+    "modules": [
+      "verification.test_reader_candidate",
+      "verification.test_render_candidate",
+      "verification.test_graphics_candidate",
+      "verification.test_text_candidate",
+      "verification.test_text_grouping"
+    ],
+    "case_ids": [
+      "verification.test_reader_candidate.IntegratedReaderTests.test_blank_rotated_userunit_page",
+      "verification.test_reader_candidate.IntegratedReaderTests.test_explicit_trust_required",
+      "verification.test_reader_candidate.IntegratedReaderTests.test_image_transform_roundtrip",
+      "verification.test_reader_candidate.IntegratedReaderTests.test_invalid_page_limit",
+      "verification.test_reader_candidate.IntegratedReaderTests.test_native_whitespace_is_not_fabricated",
+      "verification.test_reader_candidate.IntegratedReaderTests.test_page_limit",
+      "verification.test_render_candidate.RenderingTests.test_fractional_and_outside_crop",
+      "verification.test_render_candidate.RenderingTests.test_invalid_arguments",
+      "verification.test_render_candidate.RenderingTests.test_physical_marker",
+      "verification.test_graphics_candidate.GraphicsTests.test_depth_limit_and_invalid_unit",
+      "verification.test_graphics_candidate.GraphicsTests.test_empty_page",
+      "verification.test_graphics_candidate.GraphicsTests.test_nested_geometry",
+      "verification.test_graphics_candidate.GraphicsTests.test_rendered_pixels",
+      "verification.test_text_candidate.TextCandidateTests.test_empty_page",
+      "verification.test_text_candidate.TextCandidateTests.test_known_glyph_origins_and_font_sizes",
+      "verification.test_text_candidate.TextCandidateTests.test_physical_bbox",
+      "verification.test_text_candidate.TextCandidateTests.test_point_transform",
+      "verification.test_text_grouping.GroupingTests.test_ambiguous_block_not_joined",
+      "verification.test_text_grouping.GroupingTests.test_empty_duplicate",
+      "verification.test_text_grouping.GroupingTests.test_generated_missing_rotated_and_mapping_error",
+      "verification.test_text_grouping.GroupingTests.test_scripts_not_flattened",
+      "verification.test_text_grouping.GroupingTests.test_table_cells_separated_by_gap",
+      "verification.test_text_grouping.GroupingTests.test_two_columns_and_two_rows"
+    ],
+    "requirements": "requirements-verification.txt",
+    "scope": "synthetic fixtures only; isolated legacy dependency environment; never external PDFs"
+  },
+  "corpus": {
+    "manifest": "verification/rev04c/corpus_subset.json",
+    "summary": "verification/rev04d/corpus_summary.json",
+    "baselines": [
+      "verification/rev04a/final_result.json",
+      "verification/rev04b/final_result.json",
+      "verification/rev04c/final_result.json"
+    ],
+    "papers": 7,
+    "pages": 170,
+    "holdout": false
+  },
+  "git_blob_pins": {
+    "verification/rev04a/final_result.json": "51a820c0dc4e09357815c219e36effe17ff30651",
+    "verification/rev04b/final_result.json": "eb4b3e683bd1295480297a8c915f8d94340e4bb2",
+    "verification/rev04c/final_result.json": "1349ce746a598ecf0b3667f2ad65b3917aeec153",
+    "verification/rev04c/corpus_subset.json": "7f7ec80dabb61b5f81c1536fcb075028e2796bd0",
+    "verification/rev04d/corpus_summary.json": "b8f88ce852a25b9df8d4846653ddddef3b97e70b",
+    "requirements-verification.txt": "7e06752e827e6b0c9e7a44c7d0ca90b7e3a47661",
+    "verification/test_reader_candidate.py": "7d5343e4835d00a508cb549e86856ddc185154ce",
+    "verification/test_render_candidate.py": "5ec961e2e71da3e60907841998015a24095519b8",
+    "verification/test_graphics_candidate.py": "fbd5d93b0e6c111bcd26855714f1435eb9eb4b6c",
+    "verification/test_text_candidate.py": "8dfeb7e3fd56bb57e4224de25622860ff9fa4a1f",
+    "verification/test_text_grouping.py": "9ae388a92040fc6df3bbe43adad2c709cf06dd27"
+  }
+}

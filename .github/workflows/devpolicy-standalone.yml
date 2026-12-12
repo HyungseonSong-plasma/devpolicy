@@ -2,7 +2,7 @@ name: DevPolicy standalone candidate verification
 on:
   pull_request:
   push:
-    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle]
+    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle, devpolicy-rev04-regression]
 permissions:
   contents: read
 jobs:
