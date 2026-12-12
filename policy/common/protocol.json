@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "id": "DEVPOLICY-PROTOCOL",
+  "version": 1,
+  "status": "CANDIDATE",
+  "cycle": [
+    "Design",
+    "Implementation",
+    "Verification",
+    "Review",
+    "Main Integration",
+    "Integration Verification",
+    "Reinforcement"
+  ],
+  "acceptance_gates": [
+    {
+      "id": "G1",
+      "name": "Design"
+    },
+    {
+      "id": "G2",
+      "name": "Implementation"
+    },
+    {
+      "id": "G3",
+      "name": "Verification"
+    },
+    {
+      "id": "G4",
+      "name": "Review"
+    },
+    {
+      "id": "G5",
+      "name": "Acceptance"
+    }
+  ],
+  "integration_statuses": [
+    "NOT_EVALUATED",
+    "READY",
+    "BLOCKED",
+    "MERGED_PENDING_VERIFICATION",
+    "VERIFIED",
+    "REVERT_REQUIRED"
+  ],
+  "closure_states": [
+    "RESOLVED",
+    "SCHEDULED",
+    "UNPLANNED"
+  ],
+  "closure_rule": "RESOLVED requires independent evidence for the exact scoped criterion; SCHEDULED requires revision and acceptance; no unplanned critical issues may be bypassed. Critical gates block the affected scope, not unrelated trusted-fixture research.",
+  "measurement_rule": "Define comparison baselines, acceptance criteria and tolerances before implementation. Undefined criteria remain UNDEFINED; unexecuted checks NOT_EVALUATED; tool/environment blockers BLOCKED. Measurements and coverage do not establish conformance by themselves.",
+  "baseline_rule": "Preserve immutable checkpoints and frozen regression inputs; review intentional deltas and design rationale. Verification tooling remains separate from product implementation.",
+  "constitution": [
+    "Evidence-based acceptance; no silent PASS or aggregate score.",
+    "Require independent verification for the exact scope; same-author review alone is insufficient.",
+    "Preserve provenance and frozen inputs; keep implementation, test execution and acceptance distinct.",
+    "Project profiles add requirements and bindings; must not remove or weaken applicable common mandatory criteria. Applicability exclusions require documented rationale and independent approval.",
+    "Use one canonical policy, one project profile and derived evidence reports; do not introduce new manual documents for each gate by default.",
+    "Critical findings block affected scope; do not bypass required gates or branch protections."
+  ],
+  "integration": {
+    "trigger": "Every revision review must include an explicit integration decision; prefer small coherent validated changes at each functional checkpoint, rather than deferring until the end of a major revision.",
+    "principles": [
+      "Main is the integrated development baseline, not release approval.",
+      "Keep experimental integration separate from default adoption.",
+      "All applicable common and product gates remain in force; blocked scope cannot be merged by administrative bypass."
+    ],
+    "pre_merge": {
+      "checks": [
+        "Pin main HEAD, candidate HEAD and merge base; review complete diff and scope, including dependencies, schema, CLI, default paths and provenance.",
+        "Freeze acceptance criteria for the proposed integration scope and verify on the actual prospective merged tree, not only the source branch.",
+        "Run applicable product, verifier and project-specific regression suites; verify frozen inputs, approved deltas and exact evidence binding.",
+        "Resolve merge conflicts, unintended changes, and critical issues affecting proposed scope; retain unresolved issues explicitly.",
+        "Verify independent review and all currently applicable gates and required checks; no administrative bypass.",
+        "Record intended integration type (isolated experimental or accepted default), impact, risk, rollback target, review evidence, and decision."
+      ],
+      "on_failure": "BLOCKED; preserve candidate branch and evidence. Reinforce the blocked scope or prepare a smaller independently valid change; do not merge it by force."
+    },
+    "merge": {
+      "method": "Reviewed pull request with pinned source and target heads; preserve history or an explicitly documented reviewed commit mapping; no force push. Recheck heads and applicable checks before merge.",
+      "record": [
+        "source_sha",
+        "main_before_sha",
+        "merge_base_sha",
+        "prospective_tree_sha",
+        "pr",
+        "review_evidence",
+        "required_checks",
+        "merge_sha",
+        "scope",
+        "rollback_target"
+      ]
+    },
+    "post_merge": {
+      "checks": [
+        "Verify actual main checkout and merged tree identity.",
+        "Rerun applicable controller, regression, integration and compatibility checks on main; compare against approved prospective tree evidence.",
+        "Confirm default behavior and experimental opt-in isolation; keep project-specific release, adoption and acceptance separate.",
+        "Record actual main SHA, workflow run, results, artifact hashes and remaining issues; start next revision from verified main or explicitly tracked unresolved branch."
+      ],
+      "on_failure": "REVERT_REQUIRED; stop dependent work and use a reviewed non-destructive revert or corrective change, then reverify. No force reset."
+    }
+  },
+  "reporting": {
+    "principle": "Derive progress from evidence; do not equate completed implementation with acceptance.",
+    "minimum_record": [
+      "revision",
+      "scope",
+      "policy_version",
+      "profile_version",
+      "target_sha",
+      "criteria",
+      "evidence",
+      "review",
+      "integration_status",
+      "remaining_issues"
+    ],
+    "automation": "Candidate specification; not yet enforced."
+  },
+  "sources": [
+    "knowledgeGraph/development/main_integration_policy_v1.json",
+    "archive/trends/knowledgeGraph/development/development_roadmap_v1_48.json"
+  ]
+}

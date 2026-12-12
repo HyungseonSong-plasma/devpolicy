@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "id": "TRENDS",
+  "version": 1,
+  "status": "CANDIDATE",
+  "extends": {
+    "id": "DEVPOLICY-COMMON",
+    "version": 1
+  },
+  "legacy": {
+    "id": "TRENDS-QA",
+    "version": 1,
+    "scope": "Specification only; no gate execution or semantic approval"
+  },
+  "domains": [
+    {
+      "id": "QA-06",
+      "name": "Scientific Validity"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "QA-06-001",
+      "version": 1,
+      "domain": "QA-06",
+      "gate": "G3",
+      "mode": "ADEQUACY",
+      "severity": "HIGH",
+      "method": "scientific_reference",
+      "inspector": null,
+      "readiness": "NOT_IMPLEMENTED",
+      "required": true,
+      "threshold": "UNDEFINED",
+      "acceptance": "Per-class precision, recall and abstention against independently annotated frozen development and fresh holdout; thresholds not yet agreed.",
+      "evidence": [
+        "reference_report",
+        "execution_report"
+      ],
+      "patterns": [
+        "FP-004"
+      ]
+    },
+    {
+      "id": "QA-06-002",
+      "version": 1,
+      "domain": "QA-06",
+      "gate": "G3",
+      "mode": "ADEQUACY",
+      "severity": "HIGH",
+      "method": "scientific_reference",
+      "inspector": null,
+      "readiness": "NOT_IMPLEMENTED",
+      "required": true,
+      "threshold": "UNDEFINED",
+      "acceptance": "Assess applicable equation, table, figure transcription, structure, units and physical interpretation separately; no inferred value without evidence.",
+      "evidence": [
+        "reference_report",
+        "execution_report"
+      ],
+      "patterns": [
+        "FP-003",
+        "FP-004"
+      ]
+    },
+    {
+      "id": "QA-07-001",
+      "version": 1,
+      "domain": "QA-07",
+      "gate": "G3",
+      "mode": "CONFORMANCE",
+      "severity": "HIGH",
+      "method": "execution_trace",
+      "inspector": null,
+      "readiness": "NOT_IMPLEMENTED",
+      "required": true,
+      "threshold": "DEFINED",
+      "acceptance": "Integrated scientific extraction performs one full Evidence verification; preserves all checks, source and standalone API compatibility.",
+      "evidence": [
+        "resource_report",
+        "execution_report"
+      ],
+      "patterns": [
+        "FP-001"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "id": "QA-01-001",
+      "inspector": "conformance.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-01-002",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-01-003",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-02-001",
+      "inspector": "architecture_current.py",
+      "readiness": "BOUND_CANDIDATE",
+      "legacy_acceptance": "Current registered product and candidate scope checked, no static boundary violations."
+    },
+    {
+      "id": "QA-02-002",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-03-001",
+      "inspector": "execution.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-03-002",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-04-001",
+      "inspector": "execution.py",
+      "readiness": "BOUND_CANDIDATE",
+      "legacy_acceptance": "Exact original source identity and lossless provenance roundtrip verified; no silent source changes."
+    },
+    {
+      "id": "QA-04-002",
+      "inspector": "adequacy.py",
+      "readiness": "BOUND_CANDIDATE",
+      "legacy_acceptance": "Independently defined malformed, stale and conflicting reference cases rejected; original preserved."
+    },
+    {
+      "id": "QA-05-001",
+      "inspector": "execution.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-05-002",
+      "inspector": "adequacy.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-05-003",
+      "inspector": "independence.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-05-004",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-07-002",
+      "inspector": null,
+      "readiness": "NOT_IMPLEMENTED",
+      "legacy_acceptance": "Paired latency, peak memory and storage against frozen workload and agreed budgets; budgets currently undefined."
+    },
+    {
+      "id": "QA-08-001",
+      "inspector": "inspector_audit.py",
+      "readiness": "BOUND_CANDIDATE",
+      "legacy_acceptance": "Current inspector inventory, packaging scope, and compatibility checked; historical tools excluded."
+    },
+    {
+      "id": "QA-08-002",
+      "inspector": null,
+      "readiness": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "QA-08-003",
+      "inspector": "improvements.py",
+      "readiness": "BOUND_CANDIDATE"
+    },
+    {
+      "id": "QA-08-004",
+      "inspector": null,
+      "readiness": "MANUAL"
+    },
+    {
+      "id": "QA-08-005",
+      "inspector": "versioning.py",
+      "readiness": "BOUND_CANDIDATE",
+      "legacy_acceptance": "Approved policy, plan, target, fixture and inspector identities frozen; changed inputs require new approval."
+    }
+  ],
+  "settings": {
+    "workload_target": {
+      "product": 70,
+      "quality_tool_development": 30
+    },
+    "workload_note": "70:30은 작업량 목표이며 제품 검증은 product 작업에 포함. 날짜·소요 시간 약속 아님.",
+    "product_gates": [
+      "Reader Migration Gate",
+      "release gate",
+      "independent acceptance",
+      "RI closure"
+    ],
+    "fixture": {
+      "path": "sample_workspace/sources/p001/2612.01003v1.pdf",
+      "sha256": "7088c2bfce9b37f4e5a27ac351ea74e374b70ad4a6166ef81ccbcdd9870f07b3"
+    },
+    "checkpoint": {
+      "candidate_branch": "rev04e05r-unicode-labels",
+      "candidate_sha": "976f3c6d3bb66a640aaf7f6ca63d5da88a8073e7",
+      "main_sha": "1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+      "comparison": {
+        "ahead": 100,
+        "behind": 0,
+        "reported_changed_files": 277
+      },
+      "status": "NOT_EVALUATED",
+      "next": "Main integration preflight before REV-04E-05S. Establish admissible scope and verify prospective tree, review existing applicable G5/critical blockers. No actual merge authorized by this policy change alone.",
+      "known_constraints": [
+        "G5 BLOCKED; independent review pending.",
+        "05R additive localization regresses precision; retain Q preferred review queue, R alias evidence only.",
+        "No default extraction promotion or RI closure."
+      ]
+    },
+    "scientific_thresholds": "UNDEFINED; no scientific accuracy approval",
+    "adoption": "No experimental feature promoted to default by merge alone."
+  },
+  "sources": [
+    "knowledgeGraph/quality/cq_rev05b/quality_policy.json",
+    "knowledgeGraph/development/main_integration_policy_v1.json",
+    "archive/trends/knowledgeGraph/development/development_roadmap_v1_48.json",
+    "knowledgeGraph/quality/cq_rev05d/inspector_inventory.json"
+  ]
+}

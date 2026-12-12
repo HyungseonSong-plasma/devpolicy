@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Data transformation and exact legacy criterion reconstruction only; not independent review, runtime verification or G5 approval.",
+  "source_commit": "b216fd4229ba69d0e3f3b6dd85bce5d4416fe396",
+  "source_path": "knowledgeGraph/quality/cq_rev05b/quality_policy.json",
+  "source_criteria": 22,
+  "common_criteria": 19,
+  "trends_only_criteria": 3,
+  "trends_bindings": 19,
+  "reconstructed_criteria": 22,
+  "checks": {
+    "exact_criterion_roundtrip": true,
+    "unique_ids": true,
+    "mandatory_criteria_preserved": true,
+    "legacy_source_untouched": true
+  },
+  "runtime": "NOT_EVALUATED",
+  "independent_review": "NOT_EVALUATED",
+  "integration": "NOT_EVALUATED"
+}
