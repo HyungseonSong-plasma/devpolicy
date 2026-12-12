@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-rev01-pr",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "devpolicy:pr:1",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/devpolicy/pull/1",
+    "source_ref": "167a635ad3640a0a3fd86378638cf1b0f8a5f2cd",
+    "source_type": "PR",
+    "event_at": null,
+    "excerpt": "Candidate baseline; 19 common and 3 Trends criteria; 22/22 reconstructed; 89 tests reported; independent approval NOT_EVALUATED.",
+    "verification": "SOURCE_REPORTED"
+  }
+}

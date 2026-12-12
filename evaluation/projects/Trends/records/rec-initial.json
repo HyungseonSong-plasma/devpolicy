@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "id": "rec-initial",
+  "kind": "recommendation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "initial:recommendation",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-main-pin-query"
+  ],
+  "data": {
+    "evaluation_id": "eval-initial",
+    "action": "DEFER",
+    "rationale": "Resolve actual installed policy and collect comparable task and overhead evidence before policy-level utility decisions."
+  }
+}

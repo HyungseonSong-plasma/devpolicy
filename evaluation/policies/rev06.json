@@ -1,0 +1,181 @@
+{
+  "source_commit": "88ebed51aa519529e12c35010366d4cff59226f8",
+  "criteria": [
+    {
+      "id": "QA-01-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "traceability",
+      "gate": "G1",
+      "acceptance": "All in-scope requirements have stable versions, acceptance criteria and bidirectional links."
+    },
+    {
+      "id": "QA-01-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G1",
+      "acceptance": "Review missing requirements, counterexamples, boundary cases and contradictions; record dispositions."
+    },
+    {
+      "id": "QA-01-003",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G1",
+      "acceptance": "Freeze measurable acceptance criteria and verification cases before implementation."
+    },
+    {
+      "id": "QA-02-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "static_import",
+      "gate": "G2",
+      "acceptance": "Check registered implementation scope and applicable static architecture boundaries."
+    },
+    {
+      "id": "QA-02-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G4",
+      "acceptance": "Review dynamic dependencies, module responsibility and cross-layer contract changes."
+    },
+    {
+      "id": "QA-03-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "execution",
+      "gate": "G2",
+      "acceptance": "Declared exact implementation tests execute with no errors, skips or failures for required cases."
+    },
+    {
+      "id": "QA-03-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G4",
+      "acceptance": "Review duplicated logic, unnecessary abstraction, exceptions and resource duplication; dispositions recorded."
+    },
+    {
+      "id": "QA-04-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "execution",
+      "gate": "G3",
+      "acceptance": "Verify integrity and traceability of protected inputs and transformations; no silent alteration."
+    },
+    {
+      "id": "QA-04-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "negative_fixtures",
+      "gate": "G3",
+      "acceptance": "Reject independently defined malformed, stale and conflicting references; preserve protected inputs."
+    },
+    {
+      "id": "QA-05-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "execution",
+      "gate": "G3",
+      "acceptance": "Frozen regression suite identities and outcomes match approved baseline or reviewed delta."
+    },
+    {
+      "id": "QA-05-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "mutation",
+      "gate": "G3",
+      "acceptance": "Representative criterion-linked mutations and surviving/inconclusive cases reviewed; coverage alone insufficient."
+    },
+    {
+      "id": "QA-05-003",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independence",
+      "gate": "G3",
+      "acceptance": "Independent reference derivation and transitive dependencies reviewed; no self-approval."
+    },
+    {
+      "id": "QA-05-004",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G4",
+      "acceptance": "Independent challenge of existing tests, discovery of new failure patterns and explicit follow-up criteria."
+    },
+    {
+      "id": "QA-07-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "resource_profile",
+      "gate": "G3",
+      "acceptance": "Compare relevant resource use under a frozen representative workload against approved budgets."
+    },
+    {
+      "id": "QA-08-001",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "inventory",
+      "gate": "G2",
+      "acceptance": "Check current tool inventory, scope and compatibility; historical tools excluded."
+    },
+    {
+      "id": "QA-08-002",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "gate_enforcement",
+      "gate": "G5",
+      "acceptance": "All required criteria have current valid evidence and mandatory executions; no implicit waiver."
+    },
+    {
+      "id": "QA-08-003",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "roadmap",
+      "gate": "G5",
+      "acceptance": "Unresolved issues retain owner, revision, risk and original acceptance criteria; no critical bypass."
+    },
+    {
+      "id": "QA-08-004",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "independent_review",
+      "gate": "G5",
+      "acceptance": "Reinforcement reruns affected and cumulative tests; review regression, residual risk and closure evidence."
+    },
+    {
+      "id": "QA-08-005",
+      "version": 1,
+      "scope": "COMMON",
+      "method": "versioning",
+      "gate": "G1",
+      "acceptance": "Freeze applicable policy, plan, target, input and verifier identities; changes require reviewed approval."
+    },
+    {
+      "id": "QA-06-001",
+      "version": 1,
+      "scope": "TRENDS",
+      "method": "scientific_reference",
+      "gate": "G3",
+      "acceptance": "Per-class precision, recall and abstention against independently annotated frozen development and fresh holdout; thresholds not yet agreed."
+    },
+    {
+      "id": "QA-06-002",
+      "version": 1,
+      "scope": "TRENDS",
+      "method": "scientific_reference",
+      "gate": "G3",
+      "acceptance": "Assess applicable equation, table, figure transcription, structure, units and physical interpretation separately; no inferred value without evidence."
+    },
+    {
+      "id": "QA-07-001",
+      "version": 1,
+      "scope": "TRENDS",
+      "method": "execution_trace",
+      "gate": "G3",
+      "acceptance": "Integrated scientific extraction performs one full Evidence verification; preserves all checks, source and standalone API compatibility."
+    }
+  ]
+}
