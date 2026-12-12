@@ -10,9 +10,9 @@ from devpolicy.controller import run_checks
 ROOT=Path(__file__).resolve().parents[1]
 class ResolverTests(unittest.TestCase):
     def setUp(self):
-        self.common=load(ROOT/'policy/common/quality.json')
-        self.profile=load(ROOT/'policy/profiles/trends/profile.json')
-        self.inventory=load(ROOT/'knowledgeGraph/quality/cq_rev05d/inspector_inventory.json')
+        self.common=load(ROOT/'devpolicy/data/common/quality.json')
+        self.profile=load(ROOT/'devpolicy/data/profiles/trends/profile.json')
+        self.inventory=load(ROOT/'devpolicy/data/profiles/trends/inventory.json')
     def resolve(self):
         return resolve(self.common,self.profile,self.inventory)
     def test_legacy_exact(self):

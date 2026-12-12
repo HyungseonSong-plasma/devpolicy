@@ -2,7 +2,7 @@ name: DevPolicy standalone candidate verification
 on:
   pull_request:
   push:
-    branches: [main, devpolicy-rev01-policy-separation]
+    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle]
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,28 @@ jobs:
       - run: python -B -m unittest discover -s tests_devpolicy -v
       - run: python -B -m devpolicy --profile trends --revision CI --scope candidate-plan > "${RUNNER_TEMP}/plan.json"
       - run: git diff --exit-code
+      - name: Installed package lifecycle and uninstall
+        run: |
+          python -m venv "$RUNNER_TEMP/package-env"
+          P="$RUNNER_TEMP/package-env/bin"
+          "$P/pip" install .
+          cd "$RUNNER_TEMP"
+          "$P/devpolicy" fingerprint
+          "$P/devpolicy" plan --profile trends --revision CI --scope installed > plan-installed.json
+          git init lifecycle-target
+          echo product > lifecycle-target/product.txt
+          echo evidence > lifecycle-target/evidence.txt
+          "$P/devpolicy" init --target lifecycle-target --profile trends --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --product-tests 193
+          "$P/devpolicy" status --target lifecycle-target
+          "$P/devpolicy" update --target lifecycle-target --commit bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+          "$P/devpolicy" update --target lifecycle-target --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          "$P/devpolicy" detach --target lifecycle-target
+          test ! -e lifecycle-target/devpolicy.lock.json
+          test ! -e lifecycle-target/.github/workflows/devpolicy.yml
+          test "$(cat lifecycle-target/product.txt)" = product
+          test "$(cat lifecycle-target/evidence.txt)" = evidence
+          "$P/pip" uninstall -y devpolicy
+          test ! -e "$P/devpolicy"
+          "$P/pip" install "$GITHUB_WORKSPACE"
+          "$P/devpolicy" init --target lifecycle-target --profile trends --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --product-tests 193
+          "$P/devpolicy" detach --target lifecycle-target
