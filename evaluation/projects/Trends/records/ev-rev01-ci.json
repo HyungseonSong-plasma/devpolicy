@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-rev01-ci",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "devpolicy:actions:48912722823",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/devpolicy/actions/runs/48912722823",
+    "source_ref": "04735e07bdd657d6fb80bc58b4144be267e63677",
+    "source_type": "CI",
+    "event_at": null,
+    "excerpt": "GitHub Actions API conclusion: success. Test count is not independently verified from job logs.",
+    "verification": "DIRECT_SOURCE"
+  }
+}

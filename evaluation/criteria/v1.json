@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "principles": [
+    "No aggregate score",
+    "Evidence does not prove attribution",
+    "Null means unmeasured, never zero",
+    "Match scope, complexity, developer/model and environment before causal comparisons",
+    "Report sample size, time window and denominators"
+  ],
+  "metrics": [
+    {
+      "id": "lead_time",
+      "unit": "minutes",
+      "definition": "from defined task start to accepted integration; distinguish elapsed and active time"
+    },
+    {
+      "id": "rework_count",
+      "unit": "count",
+      "definition": "corrective iterations per comparable task"
+    },
+    {
+      "id": "user_interventions",
+      "unit": "count",
+      "definition": "explicit corrective interventions per task"
+    },
+    {
+      "id": "scope_violations",
+      "unit": "count",
+      "definition": "confirmed out-of-scope modifications per task"
+    },
+    {
+      "id": "escaped_regressions",
+      "unit": "count",
+      "definition": "confirmed regressions after acceptance per task"
+    },
+    {
+      "id": "first_pass_rate",
+      "unit": "ratio",
+      "definition": "first-pass tasks / eligible tasks"
+    },
+    {
+      "id": "prevented_defects",
+      "unit": "count",
+      "definition": "independently confirmed defects caught before acceptance; not inferred from gate failures"
+    },
+    {
+      "id": "policy_overhead",
+      "unit": "minutes",
+      "definition": "active time attributable to compliance/tooling per task"
+    },
+    {
+      "id": "rollback_success_rate",
+      "unit": "ratio",
+      "definition": "successful verified rollbacks / attempted rollbacks"
+    },
+    {
+      "id": "false_positive_rate",
+      "unit": "ratio",
+      "definition": "independently rejected flags / reviewed flags"
+    },
+    {
+      "id": "false_negative_rate",
+      "unit": "ratio",
+      "definition": "missed independently confirmed defects / independently confirmed defects"
+    }
+  ]
+}

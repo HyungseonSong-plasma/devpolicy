@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "id": "obs-pin-unknown",
+  "kind": "observation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "Trends:main:pin-status:1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-main-pin-query"
+  ],
+  "data": {
+    "statement": "Installed policy revision is unknown; main lock path lookup returned 404.",
+    "category": "ADOPTION",
+    "policy_ids": [
+      "QA-08-005"
+    ]
+  }
+}

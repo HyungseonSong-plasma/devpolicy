@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "id": "base-initial",
+  "kind": "baseline",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "initial-snapshot",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-rev06-merge",
+    "ev-trends-main",
+    "ev-main-pin-query"
+  ],
+  "data": {
+    "baseline_type": "SNAPSHOT",
+    "product_commit": "1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+    "policy_source_commit": "88ebed51aa519529e12c35010366d4cff59226f8",
+    "installed_policy_commit": null,
+    "scope": "Trends main and devpolicy main snapshot",
+    "comparability": "Not a pre-policy or matched-control baseline; do not infer improvement."
+  }
+}

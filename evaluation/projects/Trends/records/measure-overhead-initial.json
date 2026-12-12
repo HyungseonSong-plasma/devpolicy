@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "id": "measure-overhead-initial",
+  "kind": "measurement",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "initial:policy-overhead",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "metric": "policy_overhead",
+    "value": null,
+    "unit": "minutes",
+    "denominator": null,
+    "method": "No attributable active-time measurements retrieved.",
+    "period_start": null,
+    "period_end": null,
+    "baseline_id": "base-initial",
+    "status": "NOT_EVALUATED"
+  }
+}

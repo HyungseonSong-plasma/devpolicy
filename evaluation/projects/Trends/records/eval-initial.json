@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "eval-initial",
+  "kind": "evaluation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "initial:utility",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-rev06-merge",
+    "ev-trends-main",
+    "ev-rev01-pr",
+    "ev-rev01-ci",
+    "ev-main-pin-query"
+  ],
+  "data": {
+    "policy_id": null,
+    "baseline_id": "base-initial",
+    "compliance": "NOT_EVALUATED",
+    "effectiveness": "NOT_EVALUATED",
+    "efficiency": "NOT_EVALUATED",
+    "attribution": "NOT_EVALUATED",
+    "independent_review": "NOT_EVALUATED",
+    "adoption": "UNKNOWN",
+    "measurement_ids": [
+      "measure-lead-time-initial",
+      "measure-overhead-initial"
+    ],
+    "conclusion": "Infrastructure evidence only; no matched baseline, installed pin or causal utility demonstrated."
+  }
+}

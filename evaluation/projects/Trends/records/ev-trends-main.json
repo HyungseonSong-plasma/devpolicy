@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-trends-main",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "Trends:commit:1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/Trends/commit/1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+    "source_ref": "1a7cd01d3d8fcc9b5215af28538014fc01905a24",
+    "source_type": "COMMIT",
+    "event_at": "2026-12-11T03:52:34Z",
+    "excerpt": "Record verified REV-04D scoped integration and roadmap v1.18 [skip ci]",
+    "verification": "DIRECT_SOURCE"
+  }
+}

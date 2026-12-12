@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-rev06-merge",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T11:26:00+09:00",
+  "key": "devpolicy:commit:88ebed51aa519529e12c35010366d4cff59226f8",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/devpolicy/commit/88ebed51aa519529e12c35010366d4cff59226f8",
+    "source_ref": "88ebed51aa519529e12c35010366d4cff59226f8",
+    "source_type": "COMMIT",
+    "event_at": "2026-12-12T02:15:29Z",
+    "excerpt": "Automated prospective checks passed. Independent acceptance remains NOT_EVALUATED; Trends adoption separate.",
+    "verification": "SOURCE_REPORTED"
+  }
+}
