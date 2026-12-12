@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "historical_source": "code_quality/",
+  "historical_policy": "knowledgeGraph/quality/",
+  "historical_snapshot_commit": "b216fd4229ba69d0e3f3b6dd85bce5d4416fe396",
+  "entries": [
+    {
+      "legacy": "adequacy.py",
+      "active": "adequacy.py",
+      "status": "MAPPED",
+      "limitation": "Explicit mutants only; trusted fixtures; no sufficiency guarantee"
+    },
+    {
+      "legacy": "architecture.py",
+      "active": null,
+      "status": "HISTORICAL",
+      "limitation": "Legacy research_app layout; not current acceptance"
+    },
+    {
+      "legacy": "architecture_current.py",
+      "active": "profiles/trends/architecture.py",
+      "status": "MAPPED",
+      "limitation": "Static only; no dynamic independence or scientific correctness"
+    },
+    {
+      "legacy": "conformance.py",
+      "active": "conformance.py",
+      "status": "MAPPED",
+      "limitation": "Requires current specs; registered evidence is not validated"
+    },
+    {
+      "legacy": "execution.py",
+      "active": "execution.py",
+      "status": "MAPPED",
+      "limitation": "Requires trusted target, matching current cases and fixture pins"
+    },
+    {
+      "legacy": "improvements.py",
+      "active": "improvements.py",
+      "status": "MAPPED",
+      "limitation": "Does not discover missing requirements or authenticate evidence"
+    },
+    {
+      "legacy": "independence.py",
+      "active": "independence.py",
+      "status": "MAPPED",
+      "limitation": "Dynamic imports and shared derivation not proven independent"
+    },
+    {
+      "legacy": "inspector_audit.py",
+      "active": "inventory.py",
+      "status": "MAPPED",
+      "limitation": "No gate or full runtime adequacy"
+    },
+    {
+      "legacy": "lifecycle.py",
+      "active": null,
+      "status": "PARTIAL_LEGACY_CLI",
+      "limitation": "Current applicable inputs needed; no mandatory orchestration"
+    },
+    {
+      "legacy": "profiles/layout_probe.py",
+      "active": null,
+      "status": "HISTORICAL",
+      "limitation": "Old imports and historical fixtures"
+    },
+    {
+      "legacy": "review.py",
+      "active": null,
+      "status": "HISTORICAL",
+      "limitation": "Old root, protected source hashes and old profile; not current acceptance"
+    },
+    {
+      "legacy": "versioning.py",
+      "active": "versioning.py",
+      "status": "MAPPED",
+      "limitation": "Hashes detect change, not authenticity or adequacy"
+    },
+    {
+      "legacy": "quality_specification.py",
+      "active": "quality_specification.py",
+      "status": "MAPPED",
+      "limitation": "Structural admissibility only; no gate decision or evidence authenticity"
+    },
+    {
+      "legacy": "meta_verification.py",
+      "active": "profiles/trends/meta.py",
+      "status": "MAPPED",
+      "limitation": "Known defects only; expected observations not independently authored externally"
+    },
+    {
+      "legacy": "inspector_mutation.py",
+      "active": "profiles/trends/mutation.py",
+      "status": "MAPPED",
+      "limitation": "Preselected cases, not comprehensive or externally independent"
+    },
+    {
+      "legacy": "quality_gate.py",
+      "active": "quality_gate.py",
+      "status": "MAPPED",
+      "limitation": "Conditional on externally established review trust; no authentication"
+    },
+    {
+      "legacy": "quality_controller.py",
+      "active": "controller.py",
+      "status": "MAPPED",
+      "limitation": "Scoped checks not full criterion verification"
+    }
+  ],
+  "rule": "Historical source remains byte-identical; only devpolicy/ is installed or executed by new CI. Mapping is not approval."
+}

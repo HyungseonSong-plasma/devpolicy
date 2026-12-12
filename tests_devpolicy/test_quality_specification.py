@@ -14,8 +14,8 @@ class QualitySpecificationTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.policy = load(ROOT / 'knowledgeGraph/quality/cq_rev05b/quality_policy.json')
-        self.inventory = load(ROOT / 'knowledgeGraph/quality/cq_rev05b/inspector_inventory.json')
+        from devpolicy.profiles.trends.adapter import load_policy
+        self.policy,_,self.inventory=load_policy()
         self.criteria = validate_policy(self.policy, self.inventory)
         self.plan = {'schema_version':'1.0','revision':'TEST','scope':'synthetic test only',
             'policy_sha256':fingerprint(self.policy),'decisions':[
