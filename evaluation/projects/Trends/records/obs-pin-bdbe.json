@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "id": "obs-pin-bdbe",
+  "kind": "observation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "pin:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-lock-bdbe",
+    "ev-trends-workflow-bdbe",
+    "ev-ci-trends-bdbe"
+  ],
+  "data": {
+    "statement": "Candidate attachment now confirmed by lock, workflow and successful execution; formal adoption not established.",
+    "category": "ADOPTION",
+    "policy_ids": [
+      "QA-08-005"
+    ]
+  }
+}

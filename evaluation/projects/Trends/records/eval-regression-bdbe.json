@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "id": "eval-regression-bdbe",
+  "kind": "evaluation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "eval:regression:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-pr2",
+    "ev-ci-trends-bdbe"
+  ],
+  "data": {
+    "policy_id": "QA-05-001",
+    "baseline_id": "base-bdbe",
+    "compliance": "UNKNOWN",
+    "effectiveness": "UNKNOWN",
+    "efficiency": "NOT_EVALUATED",
+    "attribution": "NOT_EVALUATED",
+    "independent_review": "NOT_EVALUATED",
+    "adoption": "UNKNOWN",
+    "measurement_ids": [],
+    "conclusion": "CI passed; PR reports corrected failures and frozen regression evidence. Full exact artifacts and defect attribution not verified."
+  }
+}

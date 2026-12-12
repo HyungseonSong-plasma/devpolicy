@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "rec-regression-bdbe",
+  "kind": "recommendation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "rec:regression:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-pr2",
+    "ev-ci-trends-bdbe"
+  ],
+  "data": {
+    "evaluation_id": "eval-regression-bdbe",
+    "action": "KEEP",
+    "rationale": "Retain regression checks provisionally; investigate failure detection and stale test count maintenance."
+  }
+}

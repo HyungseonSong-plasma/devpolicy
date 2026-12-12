@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "id": "rec-pin-bdbe",
+  "kind": "recommendation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "rec:pin:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-lock-bdbe",
+    "ev-trends-workflow-bdbe",
+    "ev-ci-trends-bdbe"
+  ],
+  "data": {
+    "evaluation_id": "eval-pin-bdbe",
+    "action": "KEEP",
+    "rationale": "Retain exact pinning; demonstrated candidate execution with matching identities."
+  }
+}

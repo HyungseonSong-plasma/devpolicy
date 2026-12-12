@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "id": "obs-rollback-main",
+  "kind": "observation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "rollback:59617032fad92cd1ccdf0ad447381f9e0d65d16b",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-ci-rollback-main"
+  ],
+  "data": {
+    "statement": "Two cross-version rollback matrix jobs passed on devpolicy main; no actual Trends production rollback demonstrated.",
+    "category": "LIFECYCLE",
+    "policy_ids": [
+      "QA-08-001"
+    ]
+  }
+}

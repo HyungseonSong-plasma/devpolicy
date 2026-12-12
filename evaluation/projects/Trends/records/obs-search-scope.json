@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "id": "obs-search-scope",
+  "kind": "observation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "scope:pr3",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-pr3",
+    "ev-search-result-bdbe",
+    "ev-ci-search-bdbe"
+  ],
+  "data": {
+    "statement": "Development-only search with no default promotion; holdout and scientific approval unestablished.",
+    "category": "GOVERNANCE",
+    "policy_ids": [
+      "QA-06-001",
+      "QA-08-005"
+    ]
+  }
+}

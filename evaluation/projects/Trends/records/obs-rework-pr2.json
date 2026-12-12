@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "id": "obs-rework-pr2",
+  "kind": "observation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "rework:pr2",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-pr2"
+  ],
+  "data": {
+    "statement": "PR reports queue lookup, missing page rows and obsolete controller corrections. Detection attribution and comparable task denominator unknown.",
+    "category": "QUALITY",
+    "policy_ids": [
+      "QA-05-001",
+      "QA-08-001"
+    ]
+  }
+}

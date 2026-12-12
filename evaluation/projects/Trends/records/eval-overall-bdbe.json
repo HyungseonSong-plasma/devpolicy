@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "eval-overall-bdbe",
+  "kind": "evaluation",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "eval:overall:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-pr1",
+    "ev-trends-pr2",
+    "ev-trends-pr3",
+    "ev-ci-trends-bdbe",
+    "ev-ci-rollback-main"
+  ],
+  "data": {
+    "policy_id": null,
+    "baseline_id": "base-bdbe",
+    "compliance": "UNKNOWN",
+    "effectiveness": "UNKNOWN",
+    "efficiency": "NOT_EVALUATED",
+    "attribution": "NOT_EVALUATED",
+    "independent_review": "NOT_EVALUATED",
+    "adoption": "UNKNOWN",
+    "measurement_ids": [],
+    "conclusion": "Candidate operational use confirmed; formal adoption and G5 approval not established. No matched pre/post task data, active time, independently confirmed prevented defects or policy false-positive/negative rates."
+  }
+}

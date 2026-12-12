@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-trends-pr1",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "HyungseonSong-plasma/Trends:pull/1",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/Trends/pull/1",
+    "source_ref": "d557f9768dba198f791bb107a1ff62bce1acfc7e",
+    "source_type": "PR",
+    "event_at": null,
+    "excerpt": "Two-file candidate attachment; 193 product tests, 142 tool tests, 23 Reader cases, G5 BLOCKED; owner waiver not approval.",
+    "verification": "SOURCE_REPORTED"
+  }
+}

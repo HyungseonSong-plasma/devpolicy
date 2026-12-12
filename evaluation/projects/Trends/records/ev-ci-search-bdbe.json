@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "id": "ev-ci-search-bdbe",
+  "kind": "evidence",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "HyungseonSong-plasma/Trends:actions/runs/48926522488",
+  "supersedes": null,
+  "evidence_ids": [],
+  "data": {
+    "source_url": "https://github.com/HyungseonSong-plasma/Trends/actions/runs/48926522488",
+    "source_ref": "bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+    "source_type": "CI",
+    "event_at": null,
+    "excerpt": "Search job success; 256 distinct configurations step success.",
+    "verification": "DIRECT_SOURCE"
+  }
+}

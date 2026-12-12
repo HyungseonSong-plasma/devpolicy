@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "id": "base-bdbe",
+  "kind": "baseline",
+  "project": "Trends",
+  "observed_at": "2026-12-12T12:45:51+09:00",
+  "key": "snapshot:bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+  "supersedes": null,
+  "evidence_ids": [
+    "ev-trends-lock-bdbe",
+    "ev-trends-workflow-bdbe",
+    "ev-ci-trends-bdbe"
+  ],
+  "data": {
+    "baseline_type": "SNAPSHOT",
+    "product_commit": "bdbe2be8c7ac0288e3506c744c5b5a3bca52062a",
+    "policy_source_commit": "88ebed51aa519529e12c35010366d4cff59226f8",
+    "installed_policy_commit": "88ebed51aa519529e12c35010366d4cff59226f8",
+    "scope": "Trends main candidate attachment and development integration",
+    "comparability": "No matched pre-policy task control; current snapshot only."
+  }
+}
