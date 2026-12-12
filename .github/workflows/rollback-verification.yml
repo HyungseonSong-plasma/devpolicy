@@ -1,0 +1,119 @@
+name: Cross-version rollback verification
+on:
+  pull_request:
+  push:
+    branches: [main, devpolicy-rev05-consolidation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OLD_PIN: 7fef32fb8072b2774105596a104907be2b5f6512
+      NEW_PIN: 69316cfb2718f4cb95451a4f71d9e9f965dcf270
+      TARGET_PIN: 1a7cd01d3d8fcc9b5215af28538014fc01905a24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: HyungseonSong-plasma/devpolicy
+          ref: 7fef32fb8072b2774105596a104907be2b5f6512
+          path: old
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: HyungseonSong-plasma/devpolicy
+          ref: 69316cfb2718f4cb95451a4f71d9e9f965dcf270
+          path: new
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: HyungseonSong-plasma/Trends
+          ref: 1a7cd01d3d8fcc9b5215af28538014fc01905a24
+          path: target
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated product and pipx environments
+        run: |
+          test "$(git -C old rev-parse HEAD)" = "$OLD_PIN"
+          test "$(git -C new rev-parse HEAD)" = "$NEW_PIN"
+          test "$(git -C target rev-parse HEAD)" = "$TARGET_PIN"
+          python -m venv "$RUNNER_TEMP/pipx-host"
+          "$RUNNER_TEMP/pipx-host/bin/pip" install pipx
+          python -m venv "$RUNNER_TEMP/product-env"
+          mkdir "$RUNNER_TEMP/product-build"
+          git -C target archive HEAD | tar -x -C "$RUNNER_TEMP/product-build"
+          "$RUNNER_TEMP/product-env/bin/pip" install "$RUNNER_TEMP/product-build"
+          mkdir -p target/sample_workspace/sources/p001
+          curl --fail --location --retry 1 --max-time 45 https://arxiv.org/pdf/2612.01003v1 -o target/sample_workspace/sources/p001/2612.01003v1.pdf
+          echo '7088c2bfce9b37f4e5a27ac351ea74e374b70ad4a6166ef81ccbcdd9870f07b3  target/sample_workspace/sources/p001/2612.01003v1.pdf' | sha256sum -c -
+          git -C target config user.name 'Rollback CI'
+          git -C target config user.email 'rollback@example.invalid'
+      - name: Real pipx install, upgrade, downgrade and detach
+        env:
+          PIPX_HOME: ${{ runner.temp }}/pipx-home
+          PIPX_BIN_DIR: ${{ runner.temp }}/pipx-bin
+        run: |
+          PX="$RUNNER_TEMP/pipx-host/bin/pipx"
+          D="$PIPX_BIN_DIR/devpolicy"
+          P="$RUNNER_TEMP/product-env/bin/python"
+          E="$RUNNER_TEMP/rollback-evidence"
+          mkdir "$E"
+          install_version() {
+            "$PX" install --force "$GITHUB_WORKSPACE/$1" --python "$(command -v python)"
+          }
+          stage_commit() {
+            git -C target add devpolicy.lock.json .github/workflows/devpolicy.yml
+            git -C target commit -m "$1"
+            test -z "$(git -C target diff "$TARGET_PIN" HEAD -- . ':!devpolicy.lock.json' ':!.github/workflows/devpolicy.yml')"
+          }
+          install_version old
+          test "$("$D" --version)" = 0.3.0
+          "$D" init --target target --profile trends --commit "$OLD_PIN" --product-tests 193
+          stage_commit initial
+          cp target/devpolicy.lock.json "$E/initial-lock.json"
+          cp target/.github/workflows/devpolicy.yml "$E/initial-workflow.yml"
+          "$D" verify --target target --output "$E/initial" --python "$P" --revision rollback-test --trusted
+          find "$E/initial" -type f -print0 | sort -z | xargs -0 sha256sum > "$E/initial.sha256"
+          install_version new
+          test "$("$D" --version)" = 0.4.0
+          if "$D" verify --target target --output "$E/unexpected" --python "$P" --revision mismatch --trusted; then
+            echo 'Unexpected old lock acceptance'; exit 1
+          fi
+          "$D" update --target target --commit "$NEW_PIN"
+          stage_commit upgrade
+          "$D" verify --target target --output "$E/upgrade" --python "$P" --revision rollback-test --trusted
+          install_version old
+          test "$("$D" --version)" = 0.3.0
+          if "$D" verify --target target --output "$E/unexpected2" --python "$P" --revision mismatch --trusted; then
+            echo 'Unexpected new lock acceptance'; exit 1
+          fi
+          "$D" update --target target --commit "$OLD_PIN"
+          stage_commit rollback
+          cmp target/devpolicy.lock.json "$E/initial-lock.json"
+          cmp target/.github/workflows/devpolicy.yml "$E/initial-workflow.yml"
+          "$D" verify --target target --output "$E/rollback" --python "$P" --revision rollback-test --trusted
+          cmp "$E/initial/product_tests.json" "$E/upgrade/product_tests.json"
+          cmp "$E/initial/product_tests.json" "$E/rollback/product_tests.json"
+          cmp "$E/initial/architecture.stdout.log" "$E/rollback/architecture.stdout.log"
+          cmp "$E/initial/resolved_policy.json" "$E/rollback/resolved_policy.json"
+          sha256sum -c "$E/initial.sha256"
+          "$D" detach --target target
+          git -C target add -u
+          git -C target commit -m detach
+          test "$(git -C target rev-parse HEAD^{tree})" = "$(git -C target rev-parse "$TARGET_PIN^{tree}")"
+          "$PX" uninstall devpolicy
+          test ! -e "$D"
+          cd target
+          "$P" -B -m unittest discover -s tests -v > "$E/detached-product.log" 2>&1
+          sha256sum -c "$E/initial.sha256"
+          echo '{"status":"PASS","old":"0.3.0","new":"0.4.0","restored":"0.3.0","product_tests":193,"connection_bytes_match":true,"evidence_preserved":true,"detached_tree_match":true,"pipx_uninstalled":true}' | tee "$E/result.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-version-rollback-evidence
+          path: ${{ runner.temp }}/rollback-evidence/
+          if-no-files-found: warn
