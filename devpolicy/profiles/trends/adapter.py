@@ -6,17 +6,17 @@ from ...versioning import artifact
 from ...quality_specification import need
 from .architecture import inspect
 
-ROOT = Path(__file__).resolve().parents[3]
-INVENTORY = 'knowledgeGraph/quality/cq_rev05d/inspector_inventory.json'
+ROOT = Path(__file__).resolve().parents[2] / 'data'
+INVENTORY = 'profiles/trends/inventory.json'
 INSPECTOR_PREFIXES = ('code_quality/', 'knowledgeGraph/quality/', '.github/workflows/')
 READER_MODULES = ('verification.test_reader_candidate','verification.test_render_candidate',
     'verification.test_graphics_candidate','verification.test_text_candidate','verification.test_text_grouping')
 
 def load_policy(root=ROOT):
     root = Path(root)
-    profile = load(root/'policy/profiles/trends/profile.json')
+    profile = load(root/'profiles/trends/profile.json')
     inventory = load(root/INVENTORY)
-    return resolve(load(root/'policy/common/quality.json'),profile,inventory), profile, inventory
+    return resolve(load(root/'common/quality.json'),profile,inventory), profile, inventory
 
 def prepare(revision, scope, root=ROOT):
     policy, profile, inventory = load_policy(root)

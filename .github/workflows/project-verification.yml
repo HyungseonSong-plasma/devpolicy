@@ -1,0 +1,64 @@
+name: Reusable DevPolicy candidate verification
+on:
+  workflow_call:
+    inputs:
+      devpolicy_commit:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEVPOLICY_COMMIT: ${{ inputs.devpolicy_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: HyungseonSong-plasma/devpolicy
+          ref: ${{ inputs.devpolicy_commit }}
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated tool and product environments
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          lock=json.loads(pathlib.Path('target/devpolicy.lock.json').read_text())
+          assert lock['commit']==os.environ['DEVPOLICY_COMMIT']==subprocess.check_output(['git','-C','tooling','rev-parse','HEAD'],text=True).strip()
+          assert lock['profile']=='trends'
+          PY
+          python -m venv "$RUNNER_TEMP/tool-env"
+          python -m venv "$RUNNER_TEMP/product-env"
+          mkdir "$RUNNER_TEMP/tool-build" "$RUNNER_TEMP/product-build"
+          git -C tooling archive HEAD | tar -x -C "$RUNNER_TEMP/tool-build"
+          git -C target archive HEAD | tar -x -C "$RUNNER_TEMP/product-build"
+          "$RUNNER_TEMP/tool-env/bin/pip" install "$RUNNER_TEMP/tool-build"
+          "$RUNNER_TEMP/product-env/bin/pip" install "$RUNNER_TEMP/product-build"
+      - name: Verify standalone tool
+        working-directory: tooling
+        run: python -B -m unittest discover -s tests_devpolicy -v
+      - name: Acquire and validate frozen Trends fixture
+        working-directory: target
+        run: |
+          mkdir -p sample_workspace/sources/p001
+          curl --fail --location --retry 1 --max-time 45 https://arxiv.org/pdf/2612.01003v1 -o sample_workspace/sources/p001/2612.01003v1.pdf
+          echo '7088c2bfce9b37f4e5a27ac351ea74e374b70ad4a6166ef81ccbcdd9870f07b3  sample_workspace/sources/p001/2612.01003v1.pdf' | sha256sum -c -
+      - name: Execute pinned installed tool
+        run: |
+          "$RUNNER_TEMP/tool-env/bin/devpolicy" status --target target
+          "$RUNNER_TEMP/tool-env/bin/devpolicy" verify --target target --output "$RUNNER_TEMP/evidence" --python "$RUNNER_TEMP/product-env/bin/python" --revision CI --trusted
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpolicy-integration-evidence
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn

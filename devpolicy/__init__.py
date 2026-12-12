@@ -1,1 +1,2 @@
-"""Candidate DevPolicy core; no product dependency or implicit acceptance."""
+"""Candidate development tooling; no product runtime dependency."""
+__version__ = "0.3.0"
