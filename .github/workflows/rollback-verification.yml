@@ -2,7 +2,7 @@ name: Cross-version rollback verification
 on:
   pull_request:
   push:
-    branches: [main, devpolicy-rev05-consolidation]
+    branches: [main, devpolicy-rev05-consolidation, devpolicy-rev06-stabilization]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,21 +10,37 @@ jobs:
   rollback:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: v04-v05
+            old_pin: 69316cfb2718f4cb95451a4f71d9e9f965dcf270
+            old_version: '0.4.0'
+            new_pin: 5b158e10dad56d0f3336f2f8f2970a079b8ca6b6
+            new_version: '0.5.0'
+          - label: v05-current
+            old_pin: 5b158e10dad56d0f3336f2f8f2970a079b8ca6b6
+            old_version: '0.5.0'
+            new_pin: ${{ github.sha }}
+            new_version: 'current'
     env:
-      OLD_PIN: 7fef32fb8072b2774105596a104907be2b5f6512
-      NEW_PIN: 69316cfb2718f4cb95451a4f71d9e9f965dcf270
+      OLD_PIN: ${{ matrix.old_pin }}
+      NEW_PIN: ${{ matrix.new_pin }}
+      OLD_VERSION: ${{ matrix.old_version }}
+      NEW_VERSION: ${{ matrix.new_version }}
       TARGET_PIN: 1a7cd01d3d8fcc9b5215af28538014fc01905a24
     steps:
       - uses: actions/checkout@v4
         with:
           repository: HyungseonSong-plasma/devpolicy
-          ref: 7fef32fb8072b2774105596a104907be2b5f6512
+          ref: ${{ matrix.old_pin }}
           path: old
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: HyungseonSong-plasma/devpolicy
-          ref: 69316cfb2718f4cb95451a4f71d9e9f965dcf270
+          ref: ${{ matrix.new_pin }}
           path: new
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -75,7 +91,7 @@ jobs:
             test -z "$(git -C target diff "$TARGET_PIN" HEAD -- . ':!devpolicy.lock.json' ':!.github/workflows/devpolicy.yml')"
           }
           install_version old
-          test "$("$D" --version)" = 0.3.0
+          test "$("$D" --version)" = "$OLD_VERSION"
           "$D" init --target target --profile trends --commit "$OLD_PIN" --product-tests 193
           stage_commit initial
           cp target/devpolicy.lock.json "$E/initial-lock.json"
@@ -83,7 +99,8 @@ jobs:
           "$D" verify --target target --output "$E/initial" --python "$P" --revision rollback-test --trusted
           find "$E/initial" -type f -print0 | sort -z | xargs -0 sha256sum > "$E/initial.sha256"
           install_version new
-          test "$("$D" --version)" = 0.4.0
+          if test "$NEW_VERSION" = current; then NEW_VERSION=$(python -c 'import tomllib; print(tomllib.load(open("new/pyproject.toml","rb"))["project"]["version"])'); fi
+          test "$("$D" --version)" = "$NEW_VERSION"
           if "$D" verify --target target --output "$E/unexpected" --python "$P" --revision mismatch --trusted; then
             echo 'Unexpected old lock acceptance'; exit 1
           fi
@@ -91,7 +108,7 @@ jobs:
           stage_commit upgrade
           "$D" verify --target target --output "$E/upgrade" --python "$P" --revision rollback-test --trusted
           install_version old
-          test "$("$D" --version)" = 0.3.0
+          test "$("$D" --version)" = "$OLD_VERSION"
           if "$D" verify --target target --output "$E/unexpected2" --python "$P" --revision mismatch --trusted; then
             echo 'Unexpected new lock acceptance'; exit 1
           fi
@@ -114,10 +131,10 @@ jobs:
           cd target
           "$P" -B -m unittest discover -s tests -v > "$E/detached-product.log" 2>&1
           sha256sum -c "$E/initial.sha256"
-          echo '{"status":"PASS","old":"0.3.0","new":"0.4.0","restored":"0.3.0","product_tests":193,"connection_bytes_match":true,"evidence_preserved":true,"detached_tree_match":true,"pipx_uninstalled":true}' | tee "$E/result.json"
+          printf '{"status":"PASS","old":"%s","new":"%s","restored":"%s","product_tests":193,"connection_bytes_match":true,"evidence_preserved":true,"detached_tree_match":true,"pipx_uninstalled":true}\n' "$OLD_VERSION" "$NEW_VERSION" "$OLD_VERSION" | tee "$E/result.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cross-version-rollback-evidence
+          name: cross-version-rollback-evidence-${{ matrix.label }}
           path: ${{ runner.temp }}/rollback-evidence/
           if-no-files-found: warn

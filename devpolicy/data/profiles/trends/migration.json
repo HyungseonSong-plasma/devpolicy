@@ -54,9 +54,9 @@
     },
     {
       "legacy": "lifecycle.py",
-      "active": null,
-      "status": "PARTIAL_LEGACY_CLI",
-      "limitation": "Current applicable inputs needed; no mandatory orchestration"
+      "active": "lifecycle.py",
+      "status": "MAPPED",
+      "limitation": "Read-only report modes migrated; no independent approval implied"
     },
     {
       "legacy": "profiles/layout_probe.py",
