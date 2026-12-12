@@ -63,7 +63,11 @@ jobs:
           E="$RUNNER_TEMP/rollback-evidence"
           mkdir "$E"
           install_version() {
-            "$PX" install --force "$GITHUB_WORKSPACE/$1" --python "$(command -v python)"
+            if test -e "$D"; then
+              "$PX" uninstall devpolicy
+              test ! -e "$D"
+            fi
+            "$PX" install "$GITHUB_WORKSPACE/$1" --python "$(command -v python)"
           }
           stage_commit() {
             git -C target add devpolicy.lock.json .github/workflows/devpolicy.yml
