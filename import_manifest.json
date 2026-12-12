@@ -1,0 +1,839 @@
+{
+  "schema_version": "1.0",
+  "source_repository": "HyungseonSong-plasma/Trends",
+  "source_commit": "2f7dbd08f1d7f7218c85df40649f974b86eb40f6",
+  "destination_repository": "HyungseonSong-plasma/devpolicy",
+  "scope": "Policy and quality-tool collection; byte-preserving import, not standalone migration or policy adoption",
+  "files": [
+    {
+      "source_path": ".github/workflows/cq-rev05a-audit.yml",
+      "destination_path": "archive/trends/.github/workflows/cq-rev05a-audit.yml",
+      "blob_sha": "406a6006c5dafba2fa63a06cc74f606fd071662e",
+      "bytes": 2069
+    },
+    {
+      "source_path": ".github/workflows/cq-rev05b-specification.yml",
+      "destination_path": "archive/trends/.github/workflows/cq-rev05b-specification.yml",
+      "blob_sha": "ea05cfe31aac68870afcc5678a3eead9a1495015",
+      "bytes": 2196
+    },
+    {
+      "source_path": ".github/workflows/cq-rev05c-meta.yml",
+      "destination_path": "archive/trends/.github/workflows/cq-rev05c-meta.yml",
+      "blob_sha": "d4ea6d310894d7990a471ed831b7fd04f4502fa7",
+      "bytes": 2570
+    },
+    {
+      "source_path": ".github/workflows/cq-rev05d-controller.yml",
+      "destination_path": "archive/trends/.github/workflows/cq-rev05d-controller.yml",
+      "blob_sha": "309562433334b004014da877d7de42204e9dc0bf",
+      "bytes": 2459
+    },
+    {
+      "source_path": ".github/workflows/cq-rev05e-audit.yml",
+      "destination_path": "archive/trends/.github/workflows/cq-rev05e-audit.yml",
+      "blob_sha": "5d2bb2ce49309bbef269cddf8b077c5699478d8c",
+      "bytes": 5257
+    },
+    {
+      "source_path": "code_quality/CQ_REV03_DESIGN.md",
+      "destination_path": "code_quality/CQ_REV03_DESIGN.md",
+      "blob_sha": "e9011d4448a827c68f0fdb86df6d34ff2bde65c6",
+      "bytes": 2277
+    },
+    {
+      "source_path": "code_quality/CQ_REV03_REVIEW.md",
+      "destination_path": "code_quality/CQ_REV03_REVIEW.md",
+      "blob_sha": "a6c0c1d4854faa52539a4ced1a0d17e3e48525d8",
+      "bytes": 3252
+    },
+    {
+      "source_path": "code_quality/CQ_REV04_DESIGN.md",
+      "destination_path": "code_quality/CQ_REV04_DESIGN.md",
+      "blob_sha": "d5e00f864173696ffa5472cea90d52b6fdede0e9",
+      "bytes": 1599
+    },
+    {
+      "source_path": "code_quality/CQ_REV04_FINAL_REVIEW.md",
+      "destination_path": "code_quality/CQ_REV04_FINAL_REVIEW.md",
+      "blob_sha": "4b497b048f540535375b536e9b150e473aafda94",
+      "bytes": 2920
+    },
+    {
+      "source_path": "code_quality/CQ_REV04_REINFORCEMENT_DESIGN.md",
+      "destination_path": "code_quality/CQ_REV04_REINFORCEMENT_DESIGN.md",
+      "blob_sha": "71e2d2216c3f78445b49fb9b875e60c5beaf85a6",
+      "bytes": 944
+    },
+    {
+      "source_path": "code_quality/CQ_REV04_REVIEW.md",
+      "destination_path": "code_quality/CQ_REV04_REVIEW.md",
+      "blob_sha": "86c4618860f79203654dcf8d6052843cedbab8f6",
+      "bytes": 2788
+    },
+    {
+      "source_path": "code_quality/EXECUTION.md",
+      "destination_path": "code_quality/EXECUTION.md",
+      "blob_sha": "538c24e8c487b64d95dab6e53400dde382eaf1a8",
+      "bytes": 1415
+    },
+    {
+      "source_path": "code_quality/adequacy.py",
+      "destination_path": "code_quality/adequacy.py",
+      "blob_sha": "101586ea2b6d465eeb2ff8567c3bf14034383391",
+      "bytes": 7248
+    },
+    {
+      "source_path": "code_quality/architecture.py",
+      "destination_path": "code_quality/architecture.py",
+      "blob_sha": "fa6b4de05942f86fbe61e0c655993388823ec6b0",
+      "bytes": 6221
+    },
+    {
+      "source_path": "code_quality/architecture_current.py",
+      "destination_path": "code_quality/architecture_current.py",
+      "blob_sha": "7af353440edc55fb5d0b381319c5d5eb20622856",
+      "bytes": 5994
+    },
+    {
+      "source_path": "code_quality/baseline/manifest.json",
+      "destination_path": "code_quality/baseline/manifest.json",
+      "blob_sha": "a72b171bb2fe3120846da61918fd699fa916f2e5",
+      "bytes": 2615
+    },
+    {
+      "source_path": "code_quality/conformance.py",
+      "destination_path": "code_quality/conformance.py",
+      "blob_sha": "56b8ace041b57454ef580c7a9dd137f464c2dc12",
+      "bytes": 19791
+    },
+    {
+      "source_path": "code_quality/execution.py",
+      "destination_path": "code_quality/execution.py",
+      "blob_sha": "546ba6d1ed7b77a3928872bd340dc019c01e4360",
+      "bytes": 11169
+    },
+    {
+      "source_path": "code_quality/improvements.py",
+      "destination_path": "code_quality/improvements.py",
+      "blob_sha": "73f0d98371ed1ee545d1081e800ff1e488824bea",
+      "bytes": 3758
+    },
+    {
+      "source_path": "code_quality/independence.py",
+      "destination_path": "code_quality/independence.py",
+      "blob_sha": "9c88c6f15d0763c0abee45f266f1d89f41f27f5f",
+      "bytes": 7829
+    },
+    {
+      "source_path": "code_quality/inspector_audit.py",
+      "destination_path": "code_quality/inspector_audit.py",
+      "blob_sha": "4db24f5593fddf098c1052804326d5a55cbc5374",
+      "bytes": 2880
+    },
+    {
+      "source_path": "code_quality/inspector_mutation.py",
+      "destination_path": "code_quality/inspector_mutation.py",
+      "blob_sha": "2739738053e34853d0ae42dea4c53ac92ee9c007",
+      "bytes": 6182
+    },
+    {
+      "source_path": "code_quality/lifecycle.py",
+      "destination_path": "code_quality/lifecycle.py",
+      "blob_sha": "767e3a664ff6e455bd70dd2d49188a90a30538b5",
+      "bytes": 2097
+    },
+    {
+      "source_path": "code_quality/meta_verification.py",
+      "destination_path": "code_quality/meta_verification.py",
+      "blob_sha": "3b5acfa71e723e093ba9d68be5ac36ad0a2c0ac9",
+      "bytes": 10624
+    },
+    {
+      "source_path": "code_quality/profiles/layout_probe.py",
+      "destination_path": "code_quality/profiles/layout_probe.py",
+      "blob_sha": "80433179f09402678754dac2c3c57c2d500f0b37",
+      "bytes": 3938
+    },
+    {
+      "source_path": "code_quality/quality_controller.py",
+      "destination_path": "code_quality/quality_controller.py",
+      "blob_sha": "7452a5c264de35d84ea7b5fd9b02f1c8bd0fa599",
+      "bytes": 7896
+    },
+    {
+      "source_path": "code_quality/quality_gate.py",
+      "destination_path": "code_quality/quality_gate.py",
+      "blob_sha": "83582c2e383094fb32b9bc6c95e3c19a06296e9a",
+      "bytes": 7133
+    },
+    {
+      "source_path": "code_quality/quality_specification.py",
+      "destination_path": "code_quality/quality_specification.py",
+      "blob_sha": "55dd3627130f6f790797d0f922d7f566aaec4908",
+      "bytes": 11228
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev03/backup_status.json",
+      "destination_path": "code_quality/reports/cq_rev03/backup_status.json",
+      "blob_sha": "d0cf6d3f0b0dcc09020dbf335d72f391742982a2",
+      "bytes": 435
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev03/comparison.json",
+      "destination_path": "code_quality/reports/cq_rev03/comparison.json",
+      "blob_sha": "f546a85559bc1f0fdf76b99171f1268fa1d33be8",
+      "bytes": 3633
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/expanded_mutations/campaign.json",
+      "destination_path": "code_quality/reports/cq_rev04/expanded_mutations/campaign.json",
+      "blob_sha": "598897a61a597ac654868a3d4ce04fb5a63588af",
+      "bytes": 3313
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/expanded_mutations/plan.json",
+      "destination_path": "code_quality/reports/cq_rev04/expanded_mutations/plan.json",
+      "blob_sha": "24c6ad34cc43dc09eeee5a8a2bd7d5fe8c0d18d5",
+      "bytes": 1365
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/integration_mutations/campaign.json",
+      "destination_path": "code_quality/reports/cq_rev04/integration_mutations/campaign.json",
+      "blob_sha": "d51b1481b2034c86fa7754e3022defd8aa12dd6f",
+      "bytes": 2174
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/integration_mutations/plan.json",
+      "destination_path": "code_quality/reports/cq_rev04/integration_mutations/plan.json",
+      "blob_sha": "78d969088f82a8c04c1db4f5729a2ad0c9081c49",
+      "bytes": 863
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/reinforcement_checkpoint.json",
+      "destination_path": "code_quality/reports/cq_rev04/reinforcement_checkpoint.json",
+      "blob_sha": "ca4e85102d19a6f2e2a56995fd0476a25e1f875e",
+      "bytes": 3669
+    },
+    {
+      "source_path": "code_quality/reports/cq_rev04/tests.log",
+      "destination_path": "code_quality/reports/cq_rev04/tests.log",
+      "blob_sha": "5ab119c9e4b0639598a44eb90dbf855f985d78bd",
+      "bytes": 634
+    },
+    {
+      "source_path": "code_quality/review.py",
+      "destination_path": "code_quality/review.py",
+      "blob_sha": "af2796ecce9117b9f1335199388f0984cd110014",
+      "bytes": 9927
+    },
+    {
+      "source_path": "code_quality/specifications/adequacy/integration_design.json",
+      "destination_path": "code_quality/specifications/adequacy/integration_design.json",
+      "blob_sha": "757b373160b17c155d38fda9718df9eeae6bad3f",
+      "bytes": 466
+    },
+    {
+      "source_path": "code_quality/specifications/execution/general_design.md",
+      "destination_path": "code_quality/specifications/execution/general_design.md",
+      "blob_sha": "ade82e6b57e70aac04beedc77ece06a59c420877",
+      "bytes": 1361
+    },
+    {
+      "source_path": "code_quality/specifications/execution/suite_spec.json",
+      "destination_path": "code_quality/specifications/execution/suite_spec.json",
+      "blob_sha": "30d8eeea6674abba83c385dd852a4d916e39af47",
+      "bytes": 710
+    },
+    {
+      "source_path": "code_quality/specifications/layout/design.json",
+      "destination_path": "code_quality/specifications/layout/design.json",
+      "blob_sha": "5d6faf2da982b92691e2e69393fdcbef11d69509",
+      "bytes": 5968
+    },
+    {
+      "source_path": "code_quality/specifications/layout/test_cases.json",
+      "destination_path": "code_quality/specifications/layout/test_cases.json",
+      "blob_sha": "2d9ac7c04275c666ba0c3f822eb7611ea7e0e448",
+      "bytes": 2350
+    },
+    {
+      "source_path": "code_quality/specifications/layout/test_specifications.json",
+      "destination_path": "code_quality/specifications/layout/test_specifications.json",
+      "blob_sha": "7ef4fe3acaaef0fb41c752a0168396191a7cf2a9",
+      "bytes": 11522
+    },
+    {
+      "source_path": "code_quality/specifications/layout/traceability.json",
+      "destination_path": "code_quality/specifications/layout/traceability.json",
+      "blob_sha": "613a54b92dd4274ab1d307a502928b4cb6b1a88d",
+      "bytes": 5204
+    },
+    {
+      "source_path": "code_quality/specifications/layout_rev03_02b/design.json",
+      "destination_path": "code_quality/specifications/layout_rev03_02b/design.json",
+      "blob_sha": "ebf3d191030bc19eaf59b3b08cc8954714445f20",
+      "bytes": 8043
+    },
+    {
+      "source_path": "code_quality/specifications/layout_rev03_02b/independence.json",
+      "destination_path": "code_quality/specifications/layout_rev03_02b/independence.json",
+      "blob_sha": "5d3877a7a3d1d9c96ab89b4c5db6f4810fb3ba46",
+      "bytes": 3163
+    },
+    {
+      "source_path": "code_quality/specifications/layout_rev03_02b/test_cases.json",
+      "destination_path": "code_quality/specifications/layout_rev03_02b/test_cases.json",
+      "blob_sha": "1436dc25b95c6955d0bbc6da82862a30b70e78b9",
+      "bytes": 7614
+    },
+    {
+      "source_path": "code_quality/specifications/layout_rev03_02b/test_specifications.json",
+      "destination_path": "code_quality/specifications/layout_rev03_02b/test_specifications.json",
+      "blob_sha": "63dce9a211cca4f0d8946118d68d484a8cf02b9b",
+      "bytes": 22033
+    },
+    {
+      "source_path": "code_quality/specifications/layout_rev03_02b/traceability.json",
+      "destination_path": "code_quality/specifications/layout_rev03_02b/traceability.json",
+      "blob_sha": "2f0041dae05caf851276c5d85d575fca40acb4a8",
+      "bytes": 11524
+    },
+    {
+      "source_path": "code_quality/tests/test_adequacy.py",
+      "destination_path": "code_quality/tests/test_adequacy.py",
+      "blob_sha": "cc9176be0a5c6cdad62144ed3e2cf13d586ef0e2",
+      "bytes": 5029
+    },
+    {
+      "source_path": "code_quality/tests/test_conformance.py",
+      "destination_path": "code_quality/tests/test_conformance.py",
+      "blob_sha": "5b508ef5c92e0b07cc753ec18839164c43a767ae",
+      "bytes": 7824
+    },
+    {
+      "source_path": "code_quality/tests/test_execution.py",
+      "destination_path": "code_quality/tests/test_execution.py",
+      "blob_sha": "03e7e8d64493626d6d721706fc74e6070c23987d",
+      "bytes": 7588
+    },
+    {
+      "source_path": "code_quality/tests/test_execution_reinforcement.py",
+      "destination_path": "code_quality/tests/test_execution_reinforcement.py",
+      "blob_sha": "dc88fa35a43fd4a308a75608f6dcab4cab32c58a",
+      "bytes": 2448
+    },
+    {
+      "source_path": "code_quality/tests/test_independence_reinforcement.py",
+      "destination_path": "code_quality/tests/test_independence_reinforcement.py",
+      "blob_sha": "f38b21af782f768fe16c04919c6b65d2c99f0251",
+      "bytes": 1499
+    },
+    {
+      "source_path": "code_quality/tests/test_inspector_audit.py",
+      "destination_path": "code_quality/tests/test_inspector_audit.py",
+      "blob_sha": "1503ebd40b99939c149b3e6119a05cb0f0ab97d2",
+      "bytes": 4757
+    },
+    {
+      "source_path": "code_quality/tests/test_inspector_mutation.py",
+      "destination_path": "code_quality/tests/test_inspector_mutation.py",
+      "blob_sha": "23adcecc5e3c4fb33fd85f1b580dc7643a7cb5a4",
+      "bytes": 1354
+    },
+    {
+      "source_path": "code_quality/tests/test_lifecycle.py",
+      "destination_path": "code_quality/tests/test_lifecycle.py",
+      "blob_sha": "6557619aa4b25e6e2729f6e873fcb79f9a5cf199",
+      "bytes": 11181
+    },
+    {
+      "source_path": "code_quality/tests/test_meta_verification.py",
+      "destination_path": "code_quality/tests/test_meta_verification.py",
+      "blob_sha": "de018f4fedf492d6955770c3cad29b003b5126bc",
+      "bytes": 903
+    },
+    {
+      "source_path": "code_quality/tests/test_quality_gate.py",
+      "destination_path": "code_quality/tests/test_quality_gate.py",
+      "blob_sha": "ea283b14a83f1f36521ecaecccb47d3e881e92e1",
+      "bytes": 5940
+    },
+    {
+      "source_path": "code_quality/tests/test_quality_specification.py",
+      "destination_path": "code_quality/tests/test_quality_specification.py",
+      "blob_sha": "a333ba353fb0a8052dc0aa9fc2ab7f8473cbf0c7",
+      "bytes": 8291
+    },
+    {
+      "source_path": "code_quality/tests/test_review.py",
+      "destination_path": "code_quality/tests/test_review.py",
+      "blob_sha": "274da6c96069d5ad87275b141d5873aa22b8d634",
+      "bytes": 2348
+    },
+    {
+      "source_path": "code_quality/versioning.py",
+      "destination_path": "code_quality/versioning.py",
+      "blob_sha": "a12eedd3bfcb7cc682108c33da08ff8157512009",
+      "bytes": 4883
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_48.json",
+      "destination_path": "archive/trends/knowledgeGraph/development/development_roadmap_v1_48.json",
+      "blob_sha": "eb28dde8589089216e8cd73b2ef4e41b48fb67c3",
+      "bytes": 106861
+    },
+    {
+      "source_path": "knowledgeGraph/development/main_integration_policy_v1.json",
+      "destination_path": "knowledgeGraph/development/main_integration_policy_v1.json",
+      "blob_sha": "70a2eb16bb8e477c3a3bd4cc01ccda4e9eaf1311",
+      "bytes": 4392
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05a/design.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05a/design.md",
+      "blob_sha": "31db29a1efb9c0215f082cd4aeecb2f06dc692e7",
+      "bytes": 2002
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05a/inspector_inventory.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05a/inspector_inventory.json",
+      "blob_sha": "61dfa2c96f339b6dd4e2f97c0f61e4931e183423",
+      "bytes": 3318
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05a/result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05a/result.json",
+      "blob_sha": "bc8543eeaf3c88c1c6725177cfbf2055548a30fd",
+      "bytes": 7152
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05a/review.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05a/review.md",
+      "blob_sha": "4706e34389bb1d5c750564da74a28fee18271c23",
+      "bytes": 2147
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05b/design.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05b/design.md",
+      "blob_sha": "c7978a012a2359b249c87283c09b242a372e45dd",
+      "bytes": 2735
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05b/inspector_inventory.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05b/inspector_inventory.json",
+      "blob_sha": "49321a0207b3762767b490d0afff65a9c8e1f5e4",
+      "bytes": 3652
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05b/quality_policy.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05b/quality_policy.json",
+      "blob_sha": "666aa4879b39c11a6ee4bba7e763a9f23c6ea499",
+      "bytes": 14437
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05b/result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05b/result.json",
+      "blob_sha": "23221db6e1226e1f711670fa0846aa4ea8b3c848",
+      "bytes": 8301
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05b/review.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05b/review.md",
+      "blob_sha": "45907b70be9684cc4c740016f35b4c6922199dc1",
+      "bytes": 2563
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/baseline_result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/baseline_result.json",
+      "blob_sha": "03d4e819f297a129ea87fcfdd04cad2ef4f004e1",
+      "bytes": 12213
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/design.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/design.md",
+      "blob_sha": "fe5ce7da588b2b140d9a66fa4b391f05802580b5",
+      "bytes": 1335
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/fault_plan.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/fault_plan.json",
+      "blob_sha": "26793db263ae88ae19a421517488c731370734e4",
+      "bytes": 6053
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/inspector_inventory.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/inspector_inventory.json",
+      "blob_sha": "0b695fe6ef79d4c4319f6d94557dfcfdd0fe87d3",
+      "bytes": 4253
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/mutation_plan.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/mutation_plan.json",
+      "blob_sha": "a485d9794d1755cef98ede6595dcb718a0cf5188",
+      "bytes": 2963
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/reinforced_result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/reinforced_result.json",
+      "blob_sha": "87c2d984dad25068eba09bf0171090d76cd67868",
+      "bytes": 12380
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/result.json",
+      "blob_sha": "0f5a1fe342efba3412c726d8c0817431353c7a9a",
+      "bytes": 27858
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05c/review.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05c/review.md",
+      "blob_sha": "1bf8169f39076bb7d5a43d2e2e46e707b4967ed9",
+      "bytes": 2164
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05d/design.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05d/design.md",
+      "blob_sha": "39dc4484adcd0978a70e7627bdc0e50969c07df1",
+      "bytes": 2729
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05d/inspector_inventory.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05d/inspector_inventory.json",
+      "blob_sha": "336c09bf25e1af5ded3bfae73ef111b57b8fc676",
+      "bytes": 4773
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05d/result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05d/result.json",
+      "blob_sha": "5b892378fdf280df593a6f2c4442fe8e3f021a92",
+      "bytes": 10622
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05d/review.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05d/review.md",
+      "blob_sha": "96574b6dbf4275c35cad2ac9f59c46f9f75f0ae7",
+      "bytes": 2847
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05e/audit_plan.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05e/audit_plan.json",
+      "blob_sha": "1c9c563d670d78ddef262aef828888a5917e5026",
+      "bytes": 1936
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05e/criterion_assessment.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05e/criterion_assessment.json",
+      "blob_sha": "a2756c918c934662e6ff57a670cabf6221da204e",
+      "bytes": 9399
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05e/design.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05e/design.md",
+      "blob_sha": "7043b1b18325078fd96ba9b1d0d8e99e4511e871",
+      "bytes": 1031
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05e/result.json",
+      "destination_path": "knowledgeGraph/quality/cq_rev05e/result.json",
+      "blob_sha": "0d2f9e900150170f6ec844fe24a354e86d6377c2",
+      "bytes": 24229
+    },
+    {
+      "source_path": "knowledgeGraph/quality/cq_rev05e/review.md",
+      "destination_path": "knowledgeGraph/quality/cq_rev05e/review.md",
+      "blob_sha": "f78eaabb3fc552a2c8fa7f3dab4ca79f242a2f58",
+      "bytes": 2785
+    },
+    {
+      "source_path": "requirements-verification.txt",
+      "destination_path": "archive/trends/requirements-verification.txt",
+      "blob_sha": "7e06752e827e6b0c9e7a44c7d0ca90b7e3a47661",
+      "bytes": 214
+    }
+  ],
+  "source_only_references": [
+    {
+      "source_path": "code_quality/baseline/layout_rev03_01.json",
+      "blob_sha": "333def82232e1948fd2baab2e935b1b8a972d588",
+      "bytes": 319563,
+      "reason": "Project-specific historical material or large fixture; source-pinned reference"
+    },
+    {
+      "source_path": "knowledgeGraph/development/REV-03-03C.md",
+      "blob_sha": "5458f8b92ffc32cf36e86770822bc1267e52ce5e",
+      "bytes": 2543,
+      "reason": "Project-specific historical material or large fixture; source-pinned reference"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_10.json",
+      "blob_sha": "efd2f24bc80e699d645ab57e01a690a0d0443e4a",
+      "bytes": 45963,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_11.json",
+      "blob_sha": "86f35b92df7b4936944e6b2539fa9f6da63c51f5",
+      "bytes": 48172,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_12.json",
+      "blob_sha": "954c2acba347c6ceb12419dfa33c7c554d189c95",
+      "bytes": 52375,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_13.json",
+      "blob_sha": "5da60eb96beed4ad3699bdf36b2bc3999c472414",
+      "bytes": 53350,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_14.json",
+      "blob_sha": "998b379d2df3c76bf94f879f95d245c4e5a93a17",
+      "bytes": 54544,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_15.json",
+      "blob_sha": "e08f701fede3dfb8fe7f23053652a6a89aa35385",
+      "bytes": 56177,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_16.json",
+      "blob_sha": "2c20ccdf925bc7176b2f5b159cca5211acb2cae4",
+      "bytes": 58614,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_17.json",
+      "blob_sha": "d8f2e7198db651afe0912dea91fe876e8ac8802e",
+      "bytes": 60831,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_18.json",
+      "blob_sha": "f465b1fa552b7a328103998a9e1761e41cccb2e1",
+      "bytes": 61604,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_19.json",
+      "blob_sha": "08e184587cd04821eb9a2e92b952201e4c51931f",
+      "bytes": 63434,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_20.json",
+      "blob_sha": "017a7fc00bcfde337dc0672f4e71eacfaf3dd3d2",
+      "bytes": 64336,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_21.json",
+      "blob_sha": "a9f3977ed7a1d94d49fcc6b8e15743d7e6e7ee89",
+      "bytes": 65390,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_22.json",
+      "blob_sha": "0be04d650a46d29168881f737a48fe14562ecaff",
+      "bytes": 66547,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_23.json",
+      "blob_sha": "b3e27334a1f7fc6c8af9930447ac75e126c6583f",
+      "bytes": 73843,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_24.json",
+      "blob_sha": "63225b871f223f9ab78167a910d17a993710d1a9",
+      "bytes": 74400,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_25.json",
+      "blob_sha": "20f9221fdf30f11d44f211c258fd03d58fcafcfd",
+      "bytes": 75053,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_26.json",
+      "blob_sha": "2b09ee5a715825febfe0fd1bf194e0faf7f727aa",
+      "bytes": 75706,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_27.json",
+      "blob_sha": "b89ea3a1b2fdcaba262eb2a0fc5a43afecc29c13",
+      "bytes": 77402,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_28.json",
+      "blob_sha": "28c798c45856d2cf7add8569e5574f594f158f5c",
+      "bytes": 79208,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_29.json",
+      "blob_sha": "eaa7c80d21be8dfabcddbcc42f45db65ce502768",
+      "bytes": 80636,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_30.json",
+      "blob_sha": "6c992867805f08e3d3b4fcb301fda1ff8d89abfe",
+      "bytes": 81683,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_31.json",
+      "blob_sha": "82988b78815426b6822fcb96735d0551441848cb",
+      "bytes": 82847,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_32.json",
+      "blob_sha": "b1baec1889846348d28fed8b8dd38e41f156e3dd",
+      "bytes": 84203,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_33.json",
+      "blob_sha": "652ea4d4c0f58e7a4f62dabaaff2397e5972b003",
+      "bytes": 85616,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_34.json",
+      "blob_sha": "f91617c78d6a38bcd799f35578386336a1eba3a8",
+      "bytes": 86812,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_35.json",
+      "blob_sha": "85e11741b59e103da60dc3b00595cab63f685038",
+      "bytes": 88769,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_36.json",
+      "blob_sha": "02f54c2a5f73ca8486c192271f56a650841cc0ca",
+      "bytes": 90391,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_37.json",
+      "blob_sha": "1c4a72366352cf4ec8b0ef2ea0b6fd3766d242cb",
+      "bytes": 91846,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_38.json",
+      "blob_sha": "e979196055f9f06df0f5c860096361fbf939b858",
+      "bytes": 93338,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_39.json",
+      "blob_sha": "8b782c69c8aec0d71b26dc3e6b2609b2b89554ca",
+      "bytes": 94874,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_40.json",
+      "blob_sha": "ec95f03c3e2d167200e78277e2c37ec71a5293ad",
+      "bytes": 96384,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_41.json",
+      "blob_sha": "d681276eec1a3737a75200a22529e715618846c8",
+      "bytes": 97840,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_42.json",
+      "blob_sha": "cef533db155df4429d3d6b2eaf39c8bfa2a403bb",
+      "bytes": 99389,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_43.json",
+      "blob_sha": "791fd4175e538d5db2f08d6063492baca2b562ba",
+      "bytes": 100874,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_44.json",
+      "blob_sha": "75318b3898309bd64ac116b67b6c6d5d84921f30",
+      "bytes": 102318,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_45.json",
+      "blob_sha": "deacb17e3082c4f9daeb533284114ac6400f8b40",
+      "bytes": 103592,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_46.json",
+      "blob_sha": "6f7cc1c73c46225be28dea4810482f948ac565f4",
+      "bytes": 104718,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_47.json",
+      "blob_sha": "fead215f91f4d919ffae435d7a8b00d33ee829c0",
+      "bytes": 105930,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_5.json",
+      "blob_sha": "822206f1b659415ca7f5fdcd4123ebaf202c2b08",
+      "bytes": 34266,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_6.json",
+      "blob_sha": "5ca3b45448ee751c2b7a60375e1b83f6c1d68e63",
+      "bytes": 36545,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_7.json",
+      "blob_sha": "e9598c9a1ad83d6f9019d7a4b5c52a122e7e26e9",
+      "bytes": 38732,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_8.json",
+      "blob_sha": "e28fc7912669d42a524af94cb5401ab5a0d0b98b",
+      "bytes": 41863,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    },
+    {
+      "source_path": "knowledgeGraph/development/development_roadmap_v1_9.json",
+      "blob_sha": "9b3567c7c5449fa998f3035d2a0a93e516eefc71",
+      "bytes": 43434,
+      "reason": "Historical project roadmap; source-pinned reference, no duplicate active copy"
+    }
+  ],
+  "not_copied": [
+    "Product source modules",
+    "Product tests and scientific verification datasets",
+    "PDFs, databases, credentials, CI artifacts",
+    "Product-specific workflow files other than CQ historical templates"
+  ],
+  "limitations": [
+    "Imported code may require Trends paths and product fixtures; not standalone verified.",
+    "Archived workflows are not enabled. Historical policies are not automatically active generic policies.",
+    "Requirements file includes historically vulnerable pypdf and is archived, not an installation instruction.",
+    "No source deletion or dependency cutover. No new policy adopted or gate waived."
+  ]
+}
