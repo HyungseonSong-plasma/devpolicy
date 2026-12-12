@@ -21,7 +21,11 @@ def resolve(common, profile, inventory):
         need(set(b) <= {'id','inspector','readiness','legacy_acceptance'} and {'id','inspector','readiness'} <= set(b), 'Binding overrides common criterion or is incomplete')
         need('inspector' not in c and 'readiness' not in c, 'Common policy contains execution binding')
         need(c.get('required') is True, 'Common mandatory criterion weakened')
-        result.append(dict(c, inspector=b['inspector'], readiness=b['readiness']))
+        row = dict(c, inspector=b['inspector'], readiness=b['readiness'])
+        if 'legacy_acceptance' in b:
+            need(string(b['legacy_acceptance']), 'Invalid project-specific acceptance')
+            row['acceptance'] += ' Additional project requirement: ' + b['legacy_acceptance']
+        result.append(row)
     result.extend(extras.values())
     policy = {k: deepcopy(common[k]) for k in ('schema_version','gates','modes','statuses','failure_patterns','principles')}
     policy.update(id=profile['id']+'-RESOLVED', version=profile['version'],

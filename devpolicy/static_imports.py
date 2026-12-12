@@ -1,6 +1,7 @@
 """Shared AST import extraction, migrated from legacy architecture inspector."""
 import ast
 from pathlib import Path
+from typing import Iterator
 
 def module_name(path: Path, root: Path) -> str:
     parts = path.relative_to(root).with_suffix('').parts

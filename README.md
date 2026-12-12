@@ -16,3 +16,7 @@ Source: [Trends at 2f7dbd0](https://github.com/HyungseonSong-plasma/Trends/tree/
 
 ## Next step
 Consolidate the existing material into a minimal common constitution and protocol; separate product-specific verification adapters and state. Preserve historical evidence and establish a standalone verification baseline before changing Trends to consume devpolicy. Proposed governance simplification is not yet adopted.
+
+## Candidate standalone package
+
+The [policy separation](policy/README.md) defines additive common and Trends-specific policies. The `devpolicy/` package contains the candidate resolver, generic inspectors, gate evaluation and Trends planning adapter. Run `python -B -m unittest discover -s tests_devpolicy -v` and `python -B -m devpolicy --profile trends --revision R1 --scope candidate`. This does not adopt the policy in Trends or establish scientific acceptance. Imported `code_quality/` and `knowledgeGraph/` are frozen historical reference.
