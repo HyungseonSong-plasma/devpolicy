@@ -13,6 +13,14 @@ def main(argv=None):
     plan.add_argument('--revision',required=True)
     plan.add_argument('--scope',required=True)
     sub.add_parser('fingerprint')
+    reg=sub.add_parser('regress')
+    reg.add_argument('--target',type=Path,required=True)
+    reg.add_argument('--output',type=Path,required=True)
+    reg.add_argument('--python',type=Path,required=True)
+    reg.add_argument('--kind',choices=['reader','corpus'],required=True)
+    reg.add_argument('--corpus',type=Path)
+    reg.add_argument('--fetch',action='store_true')
+    reg.add_argument('--trusted',action='store_true')
     for name in ('init','status','detach','update','verify'):
         q=sub.add_parser(name)
         q.add_argument('--target',type=Path,default=Path.cwd())
@@ -28,6 +36,9 @@ def main(argv=None):
     args=list(sys.argv[1:] if argv is None else argv)
     if args and args[0]=='--profile': args.insert(0,'plan')
     a=p.parse_args(args)
+    if a.command=='regress':
+        from .profiles.trends.regression import verify
+        return verify(a.target,a.output,a.python,a.kind,corpus=a.corpus,fetch=a.fetch,trusted=a.trusted)
     if a.command=='verify':
         from .profiles.trends.verification import verify
         return verify(a.target,a.output,a.python,a.revision,trusted=a.trusted)

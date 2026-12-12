@@ -62,3 +62,57 @@ jobs:
           name: devpolicy-integration-evidence
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: warn
+      - name: Run frozen corpus in product-only environment
+        run: |
+          "$RUNNER_TEMP/tool-env/bin/devpolicy" regress --target target --output "$RUNNER_TEMP/corpus-evidence" --python "$RUNNER_TEMP/product-env/bin/python" --kind corpus --corpus "$RUNNER_TEMP/frozen-corpus" --fetch --trusted
+      - name: Preserve corpus evidence (not PDFs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpolicy-corpus-evidence
+          path: ${{ runner.temp }}/corpus-evidence/
+          if-no-files-found: warn
+  reader-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEVPOLICY_COMMIT: ${{ inputs.devpolicy_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: HyungseonSong-plasma/devpolicy
+          ref: ${{ inputs.devpolicy_commit }}
+          path: tooling
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install separate synthetic fixture environments
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,subprocess
+          lock=json.loads(pathlib.Path('target/devpolicy.lock.json').read_text())
+          assert lock['commit']==os.environ['DEVPOLICY_COMMIT']==subprocess.check_output(['git','-C','tooling','rev-parse','HEAD'],text=True).strip()
+          PY
+          python -m venv "$RUNNER_TEMP/tool-env"
+          python -m venv "$RUNNER_TEMP/reader-env"
+          mkdir "$RUNNER_TEMP/tool-build"
+          git -C tooling archive HEAD | tar -x -C "$RUNNER_TEMP/tool-build"
+          "$RUNNER_TEMP/tool-env/bin/pip" install "$RUNNER_TEMP/tool-build"
+          test -z "$(find target -type f -iname '*.pdf' -print -quit)"
+          test "$(git -C target hash-object requirements-verification.txt)" = 7e06752e827e6b0c9e7a44c7d0ca90b7e3a47661
+          "$RUNNER_TEMP/reader-env/bin/pip" install -r target/requirements-verification.txt
+      - name: Run synthetic Reader regression (no downloaded PDFs)
+        run: |
+          "$RUNNER_TEMP/tool-env/bin/devpolicy" regress --target target --output "$RUNNER_TEMP/reader-evidence" --python "$RUNNER_TEMP/reader-env/bin/python" --kind reader --trusted
+      - name: Preserve Reader evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: devpolicy-reader-evidence
+          path: ${{ runner.temp }}/reader-evidence/
+          if-no-files-found: warn
