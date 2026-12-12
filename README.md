@@ -18,3 +18,6 @@ Active policy: `devpolicy/data/`; original `code_quality/`, `knowledgeGraph/`, `
 
 ## REV-04 frozen reproduction
 Reusable CI runs separate product, Reader synthetic and corpus evidence scopes. Reader uses the historical pinned dependencies only on generated fixtures in an isolated job without downloaded PDFs. The corpus interpreter rejects legacy pypdf. Seven frozen PDF identities, source/object baselines and aggregate hashes remain pinned; Reader case identities are frozen at 23. No fresh holdout or independent scientific acceptance. Use `devpolicy regress --help` for explicit local runs. Legacy meta verification remains historical and not replaced by these runs.
+
+## REV-05 active inventory and historical evidence
+Only the installed `devpolicy/` package is active. `code_quality/`, `knowledgeGraph/` and `archive/` are read-only historical references, not a second maintained implementation. `devpolicy inventory` checks the active module map; `devpolicy meta --output report.json` and `devpolicy meta --mutations --output new-dir` replay the 31 historical synthetic cases and seven preselected mutants against installed code. Historical paths and files are retained to preserve provenance. Legacy lifecycle reporting CLI and full independent acceptance are not replaced or approved.

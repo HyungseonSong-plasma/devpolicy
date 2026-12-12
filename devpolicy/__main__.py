@@ -13,6 +13,10 @@ def main(argv=None):
     plan.add_argument('--revision',required=True)
     plan.add_argument('--scope',required=True)
     sub.add_parser('fingerprint')
+    sub.add_parser('inventory')
+    m=sub.add_parser('meta')
+    m.add_argument('--output',type=Path,required=True)
+    m.add_argument('--mutations',action='store_true')
     reg=sub.add_parser('regress')
     reg.add_argument('--target',type=Path,required=True)
     reg.add_argument('--output',type=Path,required=True)
@@ -36,6 +40,23 @@ def main(argv=None):
     args=list(sys.argv[1:] if argv is None else argv)
     if args and args[0]=='--profile': args.insert(0,'plan')
     a=p.parse_args(args)
+    if a.command=='inventory':
+        from .inventory import audit
+        result=audit()
+        print(json.dumps(result,sort_keys=True,indent=2))
+        return int(result['status']!='PASS')
+    if a.command=='meta':
+        if a.mutations:
+            from .profiles.trends.mutation import campaign
+            result=campaign(a.output)
+            ok=result['counts']['KILLED']==len(result['mutants'])
+        else:
+            from .profiles.trends.meta import run
+            result=run()
+            with a.output.open('x') as stream: json.dump(result,stream,sort_keys=True,indent=2)
+            ok=result['counts']['MATCH']==len(result['rows'])
+        print(json.dumps(result,sort_keys=True))
+        return int(not ok)
     if a.command=='regress':
         from .profiles.trends.regression import verify
         return verify(a.target,a.output,a.python,a.kind,corpus=a.corpus,fetch=a.fetch,trusted=a.trusted)

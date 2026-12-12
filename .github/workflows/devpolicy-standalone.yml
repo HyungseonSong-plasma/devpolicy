@@ -2,7 +2,7 @@ name: DevPolicy standalone candidate verification
 on:
   pull_request:
   push:
-    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle, devpolicy-rev04-regression]
+    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle, devpolicy-rev04-regression, devpolicy-rev05-consolidation]
 permissions:
   contents: read
 jobs:
@@ -41,3 +41,15 @@ jobs:
           "$P/pip" install "$GITHUB_WORKSPACE"
           "$P/devpolicy" init --target lifecycle-target --profile trends --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --product-tests 193
           "$P/devpolicy" detach --target lifecycle-target
+          "$P/devpolicy" inventory > inventory.json
+          "$P/devpolicy" meta --output meta.json
+          "$P/devpolicy" meta --mutations --output mutation-evidence
+      - name: Preserve migrated meta evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migrated-meta-evidence
+          path: |
+            ${{ runner.temp }}/meta.json
+            ${{ runner.temp }}/mutation-evidence/
+            ${{ runner.temp }}/inventory.json

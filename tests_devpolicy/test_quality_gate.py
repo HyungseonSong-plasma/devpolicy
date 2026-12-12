@@ -12,8 +12,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class QualityGateTests(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);self.root=Path(tmp.name)
-        self.policy=load(ROOT/'knowledgeGraph/quality/cq_rev05b/quality_policy.json')
-        self.inv=load(ROOT/'knowledgeGraph/quality/cq_rev05d/inspector_inventory.json')
+        from devpolicy.profiles.trends.adapter import load_policy
+        self.policy,_,self.inv=load_policy()
         self.plan={'schema_version':'1.0','revision':'SYNTHETIC','scope':'gate fixture only','policy_sha256':fingerprint(self.policy),
                    'decisions':[{'criterion_id':c['id'],'criterion_version':c['version'],'applicability':'APPLICABLE','reason':'synthetic','approval_ref':None} for c in self.policy['criteria']]}
         self.bindings={k:k+'.json' for k in ('target_sha256','inspector_sha256','environment_sha256','case_sha256','fixture_sha256')}

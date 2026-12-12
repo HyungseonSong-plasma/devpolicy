@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "source": "CQ-REV-05C; same fault cases and exact mutations, migrated paths",
+  "mutants": [
+    {
+      "id": "IM001",
+      "path": "profiles/trends/architecture.py",
+      "before": "reason = 'product imports development code'",
+      "after": "reason = None",
+      "expected_cases": [
+        "MV002"
+      ]
+    },
+    {
+      "id": "IM002",
+      "path": "independence.py",
+      "before": "dynamic_names.add(a.asname or a.name)",
+      "after": "pass",
+      "expected_cases": [
+        "MV012",
+        "MV013"
+      ]
+    },
+    {
+      "id": "IM003",
+      "path": "quality_specification.py",
+      "before": "    need(isinstance(policy['principles'], dict) and all(type(v) is bool for v in policy['principles'].values()), 'Principles require Boolean values')",
+      "after": "    pass  # intentionally disable strict Boolean check",
+      "expected_cases": [
+        "MV017"
+      ]
+    },
+    {
+      "id": "IM004",
+      "path": "quality_specification.py",
+      "before": "    need(all(r.get('applicability') in ('GENERIC', 'CURRENT_STATIC', 'HISTORICAL') for r in inspectors.values()), 'Invalid inspector applicability')",
+      "after": "    pass  # intentionally disable inventory-state check",
+      "expected_cases": [
+        "MV016"
+      ]
+    },
+    {
+      "id": "IM005",
+      "path": "execution.py",
+      "before": "\n            and len(set(ids)) == len(ids))",
+      "after": ")",
+      "expected_cases": [
+        "MV026"
+      ]
+    },
+    {
+      "id": "IM006",
+      "path": "quality_specification.py",
+      "before": "need(artifact(evidence_root, ref['path'])['sha256'] == ref['sha256'], 'Evidence hash mismatch')",
+      "after": "artifact(evidence_root, ref['path'])",
+      "expected_cases": [
+        "MV020"
+      ]
+    },
+    {
+      "id": "IM007",
+      "path": "adequacy.py",
+      "before": "or baseline['case_ids'] != mutant['case_ids']",
+      "after": "or False",
+      "expected_cases": [
+        "MV030"
+      ]
+    }
+  ]
+}
