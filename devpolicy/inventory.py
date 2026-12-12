@@ -11,7 +11,7 @@ def audit(root=PACKAGE):
     declared=[r['active'] for r in rows if r['active'] is not None]
     need(len(declared)==len(set(declared)),'Duplicate active mapping')
     # Explicit new infrastructure is not a legacy inspector.
-    extra={'__init__.py','__main__.py','lifecycle.py','resolver.py','static_imports.py',
+    extra={'__init__.py','__main__.py','resolver.py','static_imports.py',
         'profiles/__init__.py','profiles/trends/__init__.py','profiles/trends/adapter.py',
         'profiles/trends/verification.py','profiles/trends/regression.py'}
     expected=set(declared)|extra

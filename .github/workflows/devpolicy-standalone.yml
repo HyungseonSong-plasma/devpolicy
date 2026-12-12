@@ -2,7 +2,7 @@ name: DevPolicy standalone candidate verification
 on:
   pull_request:
   push:
-    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle, devpolicy-rev04-regression, devpolicy-rev05-consolidation]
+    branches: [main, devpolicy-rev01-policy-separation, devpolicy-rev03-modular-lifecycle, devpolicy-rev04-regression, devpolicy-rev05-consolidation, devpolicy-rev06-stabilization]
 permissions:
   contents: read
 jobs:
@@ -41,6 +41,8 @@ jobs:
           "$P/pip" install "$GITHUB_WORKSPACE"
           "$P/devpolicy" init --target lifecycle-target --profile trends --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --product-tests 193
           "$P/devpolicy" detach --target lifecycle-target
+          "$P/devpolicy" report snapshot lifecycle-target --output lifecycle-snapshot.json
+          "$P/devpolicy" report delta lifecycle-target lifecycle-target --output lifecycle-delta.json
           "$P/devpolicy" inventory > inventory.json
           "$P/devpolicy" meta --output meta.json
           "$P/devpolicy" meta --mutations --output mutation-evidence

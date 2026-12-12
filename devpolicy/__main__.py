@@ -14,6 +14,11 @@ def main(argv=None):
     plan.add_argument('--scope',required=True)
     sub.add_parser('fingerprint')
     sub.add_parser('inventory')
+    rp=sub.add_parser('report')
+    rp.add_argument('mode',choices=['snapshot','delta','history','independence','roadmap'])
+    rp.add_argument('inputs',type=Path,nargs='+')
+    rp.add_argument('--workspace',type=Path)
+    rp.add_argument('--output',type=Path,required=True)
     m=sub.add_parser('meta')
     m.add_argument('--output',type=Path,required=True)
     m.add_argument('--mutations',action='store_true')
@@ -40,6 +45,12 @@ def main(argv=None):
     args=list(sys.argv[1:] if argv is None else argv)
     if args and args[0]=='--profile': args.insert(0,'plan')
     a=p.parse_args(args)
+    if a.command=='report':
+        from .lifecycle import report
+        try:
+            return report(a.mode,a.inputs,a.output,a.workspace)
+        except (ValueError,TypeError,KeyError,OSError,SyntaxError) as exc:
+            p.exit(2,f'report: {exc}\n')
     if a.command=='inventory':
         from .inventory import audit
         result=audit()

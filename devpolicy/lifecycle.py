@@ -122,3 +122,35 @@ def verify_attachment(target):
     state=status(target)
     need(state['matches'],'Installed package does not match managed lock')
     return state['lock']
+
+
+def report(mode, inputs, output, workspace=None):
+    """Read-only legacy lifecycle reports; outputs never overwrite or overlap inputs."""
+    from .versioning import delta, records, history
+    from .independence import assess
+    from .improvements import inspect_roadmap
+    inputs=[Path(p).resolve() for p in inputs]
+    output=Path(output).resolve()
+    workspace=Path(workspace).resolve() if workspace is not None else None
+    need(mode in ('snapshot','delta','history','independence','roadmap'),'Unknown report mode')
+    need(not any(output==p or (p.is_dir() and output.is_relative_to(p)) for p in inputs),'Output overlaps inputs')
+    need(workspace is None or not output.is_relative_to(workspace),'Output overlaps workspace')
+    need(not output.is_relative_to(PACKAGE),'Output overlaps installed package')
+    if mode=='history':
+        result=history([records(p) for p in inputs])
+    elif mode=='delta':
+        need(len(inputs)==2,'Delta needs two directories')
+        result=delta(*(snapshot(p) for p in inputs))
+    else:
+        need(len(inputs)==1,'One input required')
+        if mode=='snapshot':
+            result=snapshot(inputs[0])
+        else:
+            need(workspace is not None,'Workspace required')
+            result=(assess if mode=='independence' else inspect_roadmap)(load(inputs[0]),workspace)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with output.open('x',encoding='utf-8') as stream:
+        json.dump(result,stream,indent=2,ensure_ascii=False,allow_nan=False)
+        stream.write('\n')
+    print(result.get('status','RECORDED'))
+    return int(result.get('status') in ('NEEDS_REVIEW','REVIEW_REQUIRED'))
